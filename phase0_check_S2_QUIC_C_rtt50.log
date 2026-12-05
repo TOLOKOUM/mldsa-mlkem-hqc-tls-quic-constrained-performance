@@ -1,0 +1,30 @@
+=== PHASE 0 : realisabilite et tailles (aucune duree affichee) ===
+family     sig   pad  n  ok_rate  rx_median  flight_pred  rx_minus_pred   rel
+QUIC_C ed25519     0 10    1.000   6572.000     5363.900       1208.100 0.225
+QUIC_C ed25519  1100 10    1.000   7410.000     6189.300       1220.700 0.197
+QUIC_C ed25519  1800 10    1.000   8111.000     6915.200       1195.800 0.173
+QUIC_C ed25519  2400 10    1.000   8754.000     7537.400       1216.600 0.161
+QUIC_C ed25519  4800 10    1.000  11242.500    10026.200       1216.300 0.121
+QUIC_C ed25519 12000 10    1.000  18703.000    17492.600       1210.400 0.069
+QUIC_C mldsa44     0 10    1.000  12809.000    11603.500       1205.500 0.104
+
+TLS : cellules avec |Rx - vol predit| <= 10 o : 0 / 0
+Cellules avec taux de reussite < 100 % : []
+
+PCAP : 70 flux (7 fichiers)
+
+QUIC (pcap) :
+   kem     sig   pad  n      bc  n_cli  burst1_bytes  burst1_dgrams  burst2_bytes  ratio
+hqc128 ed25519     0 10 3660.00   3.00       6572.00           6.00       2627.00   1.80
+hqc128 ed25519  1100 10 3660.00   3.00       7410.00           7.00       2627.00   2.02
+hqc128 ed25519  1800 10 3660.00   3.00       8111.00           7.00       2627.00   2.22
+hqc128 ed25519  2400 10 3660.00   3.00       8754.00           8.00       2627.00   2.39
+hqc128 ed25519  4800 10 3660.00   3.00      11242.50          10.00       2627.00   3.07
+hqc128 ed25519 12000 10 3660.00   3.00      12212.00          10.00       9118.00   3.34
+hqc128 mldsa44     0 10 3660.00   3.00      12212.00          10.00       3224.00   3.34
+
+QUIC : tailles de datagrammes client = [(1220, 210)] ; serveur (ronde 1) = [(1220, 440), (1260, 70), (1192, 20), (174, 10)]
+QUIC : ecarts (salve 1 - vol predit) des cellules remplies non plafonnees : [1220.7, 1195.8, 1216.6, 1216.3, -5280.6] ; mediane 1216.3
+
+=> ARGUMENTS A DONNER A predict_freeze.py (en plus de --tools et --out) :  --quic-dgram 1220 --bc hqc128=3660 --q-offset 1216
+   (valeur par defaut de --quic-dgram : 1220 ; ces valeurs sont des ECARTS par rapport au gel utilise ici : ['--quic-dgram 1220', '--bc hqc128=3660', '--q-offset 1216'])

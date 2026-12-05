@@ -1,0 +1,40 @@
+date: 2026-11-15T10:55:11+00:00
+kernel: 6.8.0-147-generic
+cpu: model name	: Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz
+nproc: 1
+cpuset: 2
+governor: performance
+no_turbo: 1
+flags: avx2 bmi2 pclmulqdq 
+openssl: OpenSSL 3.4.2-dev  (Library: OpenSSL 3.4.2-dev )
+liboqs: total 180132
+-rwxr-xr-x 1 root root     6858 Oct 27 09:44 c_rehash
+-rwxr-xr-x 1 root root     9929 Oct  3 05:28 doCert.sh
+lrwxrwxrwx 1 root root       14 Oct 27 09:40 libmsquic.so -> libmsquic.so.2
+lrwxrwxrwx 1 root root       18 Oct 27 09:40 libmsquic.so.2 -> libmsquic.so.2.5.0
+-rwxr-xr-x 1 root root 11136128 Oct 27 09:40 libmsquic.so.2.5.0
+-rwxr-xr-x 1 root root  1221912 Oct 27 09:44 openssl
+-rw-rw-r-- 1 root root      100 Sep 28 21:40 payload.bin
+-rwxr-xr-x 1 root root    13833 Oct 27 08:51 perftestClientTlsQuic.sh
+-rwxr-xr-x 1 root root     5283 Oct 27 08:51 perftestLoadClient.sh
+-rwxr-xr-x 1 root root     3067 Jul 30 15:02 perftestServerClientTlsQuic.sh
+-rwxr-xr-x 1 root root     7749 Oct 27 08:51 perftestServerTlsQuic.sh
+-rwxr-xr-x 1 root root 11150392 Oct 27 09:40 quicattack
+-rwxr-xr-x 1 root root 10710720 Oct 27 09:40 quicforward
+-rwxr-xr-x 1 root root 10758128 Oct 27 09:40 quicinterop
+-rwxr-xr-x 1 root root 10743704 Oct 27 09:40 quicinteropserver
+-rwxr-xr-x 1 root root 10683824 Oct 27 09:40 quicipclient
+-rwxr-xr-x 1 root root 10715392 Oct 27 09:40 quicipserver
+-rwxr-xr-x 1 root root 10760704 Oct 27 09:40 quiclb
+-rwxr-xr-x 1 root root 10750624 Oct 27 09:40 quicload
+-rwxr-xr-x 1 root root 10741048 Oct 27 09:40 quicpcp
+-rwxr-xr-x 1 root root 10705104 Oct 27 09:40 quicpost
+-rwxr-xr-x 1 root root 10683560 Oct 27 09:40 quics_client
+-rwxr-xr-x 1 root root 10683640 Oct 27 09:40 quics_connection
+-rwxr-xr-x 1 root root 10683296 Oct 27 09:40 quics_server
+-rwxr-xr-x 1 root root 10683344 Oct 27 09:40 quics_time
+-rwxr-xr-x 1 root root 10687912 Oct 27 09:40 quicsample
+-rwxr-xr-x 1 root root 10751976 Oct 27 09:41 spinquic
+-rwxr-xr-x 1 root root    27048 Oct 27 09:47 tls_mt_server
+oqs-provider: Providers:   default     name: OpenSSL Default Provider     version: 3.4.2     status: active   oqsprovider     name: OpenSSL OQS Provider     version: 0.8.0     status: active 
+load: 1.78 1.64 1.60 1/1675 34

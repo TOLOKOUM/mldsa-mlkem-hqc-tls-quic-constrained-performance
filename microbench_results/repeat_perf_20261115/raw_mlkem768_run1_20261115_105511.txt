@@ -1,0 +1,10 @@
+Doing mlkem768 keygen ops for 10s: 291351 mlkem768 KEM keygen ops in 9.78s
+Doing mlkem768 encaps ops for 10s: 348295 mlkem768 KEM encaps ops in 9.78s
+Doing mlkem768 decaps ops for 10s: 377673 mlkem768 KEM decaps ops in 10.00s
+version: 3.4.2-dev
+built on: Tue Oct 27 09:42:26 2026 UTC
+options: bn(64,64)
+compiler: gcc -fPIC -pthread -m64 -Wa,--noexecstack -Wall -O3 -DOPENSSL_USE_NODELETE -DL_ENDIAN -DOPENSSL_PIC -DOPENSSL_BUILDING_OPENSSL -DBROTLI -DZLIB -DZSTD -DNDEBUG
+CPUINFO: OPENSSL_ia32cap=0x7ffaf3bfffebffff:0x29c67af
+                               keygen    encaps    decaps keygens/s  encaps/s  decaps/s
+                   mlkem768 0.000034s 0.000028s 0.000026s   29790.5   35613.0   37767.3

@@ -1,0 +1,8 @@
+flow,client,Bc_before_validation,allowance_3Bc,srv_dgrams_prevalid,S_all_prevalid,S_charged_msquic_prevalid,uncharged_bytes_prevalid,ratio_S_over_Bc,excess_over_3Bc,dgrams_with_S_gt_3R,S_all_firstround,S_charged_firstround,t_valid_epoch,undecrypted_packets
+captures_S2_phase0_QUIC_C_rtt50/quic/single/delayonly_delay25ms__padto1100__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap,172.18.0.3,3660,10980,7,7415,6155,1260,2.026,-3565,0,7415,6155,1794629849.630677,4
+captures_S2_phase0_QUIC_C_rtt50/quic/single/delayonly_delay25ms__padto12000__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap,172.18.0.3,3660,10980,10,12212,10952,1260,3.3366,1232,2,12212,10952,1794629893.674317,10
+captures_S2_phase0_QUIC_C_rtt50/quic/single/delayonly_delay25ms__padto1800__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap,172.18.0.3,3660,10980,7,8111,6851,1260,2.2161,-2869,0,8111,6851,1794630016.504121,4
+captures_S2_phase0_QUIC_C_rtt50/quic/single/delayonly_delay25ms__padto2400__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap,172.18.0.3,3660,10980,8,8754,7494,1260,2.3918,-2226,0,8754,7494,1794630059.943127,0
+captures_S2_phase0_QUIC_C_rtt50/quic/single/delayonly_delay25ms__padto4800__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap,172.18.0.3,3660,10980,10,11240,9980,1260,3.071,260,2,11240,9980,1794629805.487035,20
+captures_S2_phase0_QUIC_C_rtt50/quic/single/delayonly_delay25ms__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap,172.18.0.3,3660,10980,6,6572,5312,1260,1.7956,-4408,0,6572,5312,1794629937.401798,4
+captures_S2_phase0_QUIC_C_rtt50/quic/single/delayonly_delay25ms__pcap/pcap_perconn/block1of1/mldsa44_hqc128/block.pcap,172.18.0.3,3660,10980,10,12212,10952,1260,3.3366,1232,2,12212,10952,1794629972.366324,0

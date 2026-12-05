@@ -1,0 +1,15 @@
+flux=7
+none__padto1100__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap
+    Bc=7320  3Bc=21960  S(tout)=8635  S(décompté MsQuic)=3660  ratio=1.1796  excès=-13325  dgrammes>3R=0  non-déchiffrés=110
+none__padto12000__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap
+    Bc=7320  3Bc=21960  S(tout)=18747  S(décompté MsQuic)=3660  ratio=2.5611  excès=-3213  dgrammes>3R=0  non-déchiffrés=188
+none__padto1800__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap
+    Bc=7320  3Bc=21960  S(tout)=9336  S(décompté MsQuic)=3660  ratio=1.2754  excès=-12624  dgrammes>3R=0  non-déchiffrés=119
+none__padto2400__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap
+    Bc=7320  3Bc=21960  S(tout)=9979  S(décompté MsQuic)=3660  ratio=1.3633  excès=-11981  dgrammes>3R=0  non-déchiffrés=102
+none__padto4800__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap
+    Bc=7320  3Bc=21960  S(tout)=12460  S(décompté MsQuic)=9980  ratio=1.7022  excès=-9500  dgrammes>3R=0  non-déchiffrés=129
+none__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap
+    Bc=7320  3Bc=21960  S(tout)=7792  S(décompté MsQuic)=5312  ratio=1.0645  excès=-14168  dgrammes>3R=0  non-déchiffrés=88
+none__pcap/pcap_perconn/block1of1/mldsa44_hqc128/block.pcap
+    Bc=7320  3Bc=21960  S(tout)=13432  S(décompté MsQuic)=3660  ratio=1.835  excès=-8528  dgrammes>3R=0  non-déchiffrés=155

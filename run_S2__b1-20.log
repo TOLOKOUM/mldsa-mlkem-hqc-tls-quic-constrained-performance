@@ -1,0 +1,4 @@
+nohup: les entrées sont ignorées
+Anti-veille : systemd-inhibit actif pendant toute la campagne (veille/hibernation/capot bloques).
+❌ --plan requis (fichier CSV introuvable: 'seuil_S2/plans_S2_/plan_S2_all.csv').
+bash failed with exit status 1.

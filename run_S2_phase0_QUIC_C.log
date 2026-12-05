@@ -1,0 +1,1880 @@
+Anti-veille : systemd-inhibit actif pendant toute la campagne (veille/hibernation/capot bloques).
+Plan: 6 cellule(s) | N_BLOCKS=1 | blocs 1..1 | warm-up=2 | graine maitre=20261114
+Preflight: governor=performance no_turbo=1
+Sorties : /home/tolokoum/Documents/mldsa-mlkem-hqc-tls-quic-constrained-performance/captures_S2_phase0_QUIC_C | debit RATE_MBIT=100 Mbit/s
+
+=================== BLOC 1 / 1 (graine de bloc 3281366336) ===================
+Ordre des cellules : P0S2_QUIC_C_pad4800 P0S2_QUIC_C_pad1100 P0S2_QUIC_C_pad12000 P0S2_QUIC_C_base P0S2_QUIC_C_pad1800 P0S2_QUIC_C_pad2400
+>>> [bloc 1/1] cell P0S2_QUIC_C_pad4800  seed=890139355
+    env TOTAL_RUNS=10 ONLY_PAIRS=ed25519|hqc128 CERT_PAD_TARGET_DER=4800 PER_CONN_PCAP=1 Launcher_ext.sh both quic single nocapture none 0 0 1 1 890139355
+Découpage en blocs : 1 blocs de 10 runs -- ce lancement exécute le bloc 1/1.
+ONLY_PAIRS actif : 1 paire(s) au lieu de la matrice complete.
+*************************************
+Parameters valid. Starting with:
+  KEM Family:      both
+  Protocol:        quic
+  Auth Mode:       single
+  Capture Mode:    nocapture
+  Network Profile: none
+  Loss %:          0
+  Delay (ms):      0
+  Executions:      10 (micro_batches=1, 10 par tour)
+  Signature:       ed25519 secp384r1 secp521r1 mldsa44 mldsa65 mldsa87
+  KEMS Level 1:    P-256 x25519 p256_mlkem512 x25519_mlkem512 mlkem512 hqc128 p256_hqc128 x25519_hqc128
+  KEMS Level 3:    P-384 x448 p384_mlkem768 x448_mlkem768 mlkem768 hqc192 p384_hqc192 x448_hqc192
+  KEMS Level 5:    P-521 p521_mlkem1024 mlkem1024 hqc256 p521_hqc256
+*************************************
+Runnig on Linux
+Total reclaimed space: 0B
+Error response from daemon: get cert: no such volume
+Error response from daemon: network localNet not found
+exit status 1
+
+*************************************
+***NETWORK AND VOLUMEN **************
+*************************************
+abbaad97bcc24d31c1c4ed9acc146e342dad76d28a09d858db5301173fa05f31
+✅ Red localNet created.
+cert
+✅ Volumen cert created.
+*************************************
+Manifeste d'audit du bloc écrit dans /home/tolokoum/Documents/mldsa-mlkem-hqc-tls-quic-constrained-performance/captures_S2_phase0_QUIC_C/quic/single/none__padto4800__pcap/block_manifest_block1of1_seed890139355.log
+
+################ TOUR 1 / 1 (10 connexions par paire) ################
+
+****************
+ ==> SIG_ALG: ed25519  |  KEM: hqc128  |  bloc 1/1
+ ==> Creating Certs and Keys for ed25519
+Creating certificates
+Using default procedure for ed25519 (chain_depth=1 pad_bytes=0 pad_target_der=4800)
+-----
+-----
+Certificate request self-signature ok
+subject=CN=localhost
+Certificate request self-signature ok
+subject=CN=localhost
+Certificate request self-signature ok
+subject=CN=localhost
+  server: cible DER=4800 -> obtenu 4800 (pad=4467 octets)
+-----
+Certificate request self-signature ok
+subject=CN=user
+Certificate request self-signature ok
+subject=CN=user
+Certificate request self-signature ok
+subject=CN=user
+  user: cible DER=4800 -> obtenu 4800 (pad=4472 octets)
+sig=ed25519 chain_depth=1 pad_bytes=0 pad_target_der=4800
+der_bytes: root=322 intermediate=0 server_leaf=4800 user_leaf=4800 server_chain_sent=4800 user_chain_sent=4800
+Running /opt/oqssa/bin/doCert.sh with SIG_ALG=ed25519 and certificates created
+
+
+    Executing docker Server...
+24d70dd864743fa9c297dac523fc40baef7b2e62b9ab43190a988e3636b6c2fe
+    Buscando IP.. 
+    IP..  172.18.0.2
+   ↳ tc netem sur servidor : limit 1000 rate 100mbit
+     regle active : qdisc netem 857e: root refcnt 9 limit 1000 rate 100Mbit seed 4317697592819131303
+    Executing docker Client... 172.18.0.2
+cf722566f1ee7785e03418e2d7617182a7d6fd858d2740be0769c12f35515d2a
+cliente
+     Docker cliente executed ... 
+   ↳ tc netem sur cliente : limit 1000 rate 100mbit
+     regle active : qdisc netem 857f: root refcnt 9 limit 1000 rate 100Mbit seed 12937501228015316827
+
+**************************
+     Executing test  ... 
+Handshake timeout budget: 150s (identique TLS/QUIC)
+v3: RESUME=0 ZERORTT_ARM=0 CERT_COMP=default
+Applying netem rules to lo...
+Showing qdisc status for the interface: lo
+qdisc netem 8580: root refcnt 2 limit 1000 seed 14290221851959702129
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+Running ./perftestClientTlsQuic.sh with SIG_ALG=ed25519 and KEM_ALG=hqc128
+Warm-up: 2 connexion(s) jetee(s) avant mesure
+tcpdump actif sur eth0 -> /sslkeys/block.pcap
+QUIC keys will be stored in: /sslkeys/sslkeys_client_ed25519_hqc128.log
+Execution 1 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x722ce0050c60] Starting...
+[strm][0x722ce0050c60] Sending data...
+[strm][0x722ce0050c60] Data sent
+[strm][0x722ce0050c60] Data received
+[strm][0x722ce0050c60] Peer shut down
+[strm][0x722ce0050c60] All done
+Handshake duration: 35.34 ms
+App-bytes: 100
+App-ready duration: 36.42 ms
+Resumed: 0
+Rx-bytes: 11240
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 2 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x732138050be0] Starting...
+[strm][0x732138050be0] Sending data...
+[strm][0x732138050be0] Data sent
+[strm][0x732138050be0] Data received
+[strm][0x732138050be0] Peer shut down
+[strm][0x732138050be0] All done
+Handshake duration: 34.14 ms
+App-bytes: 100
+App-ready duration: 35.20 ms
+Resumed: 0
+Rx-bytes: 11245
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 3 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x794ae0050be0] Starting...
+[strm][0x794ae0050be0] Sending data...
+[strm][0x794ae0050be0] Data sent
+[strm][0x794ae0050be0] Data received
+[strm][0x794ae0050be0] Peer shut down
+[strm][0x794ae0050be0] All done
+Handshake duration: 34.15 ms
+App-bytes: 100
+App-ready duration: 35.20 ms
+Resumed: 0
+Rx-bytes: 11245
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 4 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x718a08050be0] Starting...
+[strm][0x718a08050be0] Sending data...
+[strm][0x718a08050be0] Data sent
+[strm][0x718a08050be0] Data received
+[strm][0x718a08050be0] Peer shut down
+[strm][0x718a08050be0] All done
+Handshake duration: 34.56 ms
+App-bytes: 100
+App-ready duration: 35.61 ms
+Resumed: 0
+Rx-bytes: 11245
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 5 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x7fcef0050be0] Starting...
+[strm][0x7fcef0050be0] Sending data...
+[strm][0x7fcef0050be0] Data sent
+[strm][0x7fcef0050be0] Data received
+[strm][0x7fcef0050be0] Peer shut down
+[strm][0x7fcef0050be0] All done
+Handshake duration: 34.08 ms
+App-bytes: 100
+App-ready duration: 35.09 ms
+Resumed: 0
+Rx-bytes: 11245
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 6 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x781d90050be0] Starting...
+[strm][0x781d90050be0] Sending data...
+[strm][0x781d90050be0] Data sent
+[strm][0x781d90050be0] Data received
+[strm][0x781d90050be0] Peer shut down
+[strm][0x781d90050be0] All done
+Handshake duration: 34.30 ms
+App-bytes: 100
+App-ready duration: 35.35 ms
+Resumed: 0
+Rx-bytes: 11245
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 7 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x79126c062a10] Starting...
+[strm][0x79126c062a10] Sending data...
+[strm][0x79126c062a10] Data sent
+[strm][0x79126c062a10] Data received
+[strm][0x79126c062a10] Peer shut down
+[strm][0x79126c062a10] All done
+Handshake duration: 34.07 ms
+App-bytes: 100
+App-ready duration: 35.08 ms
+Resumed: 0
+Rx-bytes: 11245
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 8 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x7f26e4050be0] Starting...
+[strm][0x7f26e4050be0] Sending data...
+[strm][0x7f26e4050be0] Data sent
+[strm][0x7f26e4050be0] Data received
+[strm][0x7f26e4050be0] Peer shut down
+[strm][0x7f26e4050be0] All done
+Handshake duration: 34.07 ms
+App-bytes: 100
+App-ready duration: 35.09 ms
+Resumed: 0
+Rx-bytes: 11245
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 9 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x70bb10050be0] Starting...
+[strm][0x70bb10050be0] Sending data...
+[strm][0x70bb10050be0] Data sent
+[strm][0x70bb10050be0] Data received
+[strm][0x70bb10050be0] Peer shut down
+[strm][0x70bb10050be0] All done
+Handshake duration: 34.79 ms
+App-bytes: 100
+App-ready duration: 35.78 ms
+Resumed: 0
+Rx-bytes: 11245
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 10 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x7168d8050be0] Starting...
+[strm][0x7168d8050be0] Sending data...
+[strm][0x7168d8050be0] Data sent
+[strm][0x7168d8050be0] Data received
+[strm][0x7168d8050be0] Peer shut down
+[strm][0x7168d8050be0] All done
+Handshake duration: 34.06 ms
+App-bytes: 100
+App-ready duration: 35.09 ms
+Resumed: 0
+Rx-bytes: 11245
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+tcpdump bilan (294226 octets dans /sslkeys/block.pcap) :
+306 packets captured
+306 packets received by filter
+0 packets dropped by kernel
+     Log de handshake enregistré dans /home/tolokoum/Documents/mldsa-mlkem-hqc-tls-quic-constrained-performance/captures_S2_phase0_QUIC_C/quic/single/none__padto4800__pcap/handshake_logs/handshake_quic_single_ed25519_hqc128_none__padto4800__pcap_block1of1.log
+     CPU/mémoire enregistrés dans /home/tolokoum/Documents/mldsa-mlkem-hqc-tls-quic-constrained-performance/captures_S2_phase0_QUIC_C/quic/single/none__padto4800__pcap/resource_usage/resource_usage_quic_single_none__padto4800__pcap.csv
+     Waiting  ... 
+   Shutting down server and impairments...
+Deleted Containers:
+cf722566f1ee7785e03418e2d7617182a7d6fd858d2740be0769c12f35515d2a
+24d70dd864743fa9c297dac523fc40baef7b2e62b9ab43190a988e3636b6c2fe
+
+Total reclaimed space: 24.58kB
+cert
+localNet
+✅  Cleanup complete. Tests finished. Bloc 1/1 terminé (graine 890139355).
+>>> [bloc 1/1] cell P0S2_QUIC_C_pad1100  seed=1247947464
+    env TOTAL_RUNS=10 ONLY_PAIRS=ed25519|hqc128 CERT_PAD_TARGET_DER=1100 PER_CONN_PCAP=1 Launcher_ext.sh both quic single nocapture none 0 0 1 1 1247947464
+Découpage en blocs : 1 blocs de 10 runs -- ce lancement exécute le bloc 1/1.
+ONLY_PAIRS actif : 1 paire(s) au lieu de la matrice complete.
+*************************************
+Parameters valid. Starting with:
+  KEM Family:      both
+  Protocol:        quic
+  Auth Mode:       single
+  Capture Mode:    nocapture
+  Network Profile: none
+  Loss %:          0
+  Delay (ms):      0
+  Executions:      10 (micro_batches=1, 10 par tour)
+  Signature:       ed25519 secp384r1 secp521r1 mldsa44 mldsa65 mldsa87
+  KEMS Level 1:    P-256 x25519 p256_mlkem512 x25519_mlkem512 mlkem512 hqc128 p256_hqc128 x25519_hqc128
+  KEMS Level 3:    P-384 x448 p384_mlkem768 x448_mlkem768 mlkem768 hqc192 p384_hqc192 x448_hqc192
+  KEMS Level 5:    P-521 p521_mlkem1024 mlkem1024 hqc256 p521_hqc256
+*************************************
+Runnig on Linux
+Total reclaimed space: 0B
+Error response from daemon: get cert: no such volume
+Error response from daemon: network localNet not found
+exit status 1
+
+*************************************
+***NETWORK AND VOLUMEN **************
+*************************************
+448ab40e4f52d7f1ea3299360d19b3e9c5f8916fa922c4dd59407026cf2b1ea0
+✅ Red localNet created.
+cert
+✅ Volumen cert created.
+*************************************
+Manifeste d'audit du bloc écrit dans /home/tolokoum/Documents/mldsa-mlkem-hqc-tls-quic-constrained-performance/captures_S2_phase0_QUIC_C/quic/single/none__padto1100__pcap/block_manifest_block1of1_seed1247947464.log
+
+################ TOUR 1 / 1 (10 connexions par paire) ################
+
+****************
+ ==> SIG_ALG: ed25519  |  KEM: hqc128  |  bloc 1/1
+ ==> Creating Certs and Keys for ed25519
+Creating certificates
+Using default procedure for ed25519 (chain_depth=1 pad_bytes=0 pad_target_der=1100)
+-----
+-----
+Certificate request self-signature ok
+subject=CN=localhost
+Certificate request self-signature ok
+subject=CN=localhost
+Certificate request self-signature ok
+subject=CN=localhost
+  server: cible DER=1100 -> obtenu 1100 (pad=767 octets)
+-----
+Certificate request self-signature ok
+subject=CN=user
+Certificate request self-signature ok
+subject=CN=user
+Certificate request self-signature ok
+subject=CN=user
+  user: cible DER=1100 -> obtenu 1100 (pad=772 octets)
+sig=ed25519 chain_depth=1 pad_bytes=0 pad_target_der=1100
+der_bytes: root=322 intermediate=0 server_leaf=1100 user_leaf=1100 server_chain_sent=1100 user_chain_sent=1100
+Running /opt/oqssa/bin/doCert.sh with SIG_ALG=ed25519 and certificates created
+
+
+    Executing docker Server...
+9441b79716e9cb9efa67012c3417efb80a390caeca07dde253dabeaed1a056f3
+    Buscando IP.. 
+    IP..  172.18.0.2
+   ↳ tc netem sur servidor : limit 1000 rate 100mbit
+     regle active : qdisc netem 8582: root refcnt 9 limit 1000 rate 100Mbit seed 1968442493050486276
+    Executing docker Client... 172.18.0.2
+1872c0e0b16a569475d75f8a73e4a3c345eff1365b74c9628e91ea1f09bc8fb1
+cliente
+     Docker cliente executed ... 
+   ↳ tc netem sur cliente : limit 1000 rate 100mbit
+     regle active : qdisc netem 8583: root refcnt 9 limit 1000 rate 100Mbit seed 16555944028202721037
+
+**************************
+     Executing test  ... 
+Handshake timeout budget: 150s (identique TLS/QUIC)
+v3: RESUME=0 ZERORTT_ARM=0 CERT_COMP=default
+Applying netem rules to lo...
+Showing qdisc status for the interface: lo
+qdisc netem 8584: root refcnt 2 limit 1000 seed 846429515269254527
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+Running ./perftestClientTlsQuic.sh with SIG_ALG=ed25519 and KEM_ALG=hqc128
+Warm-up: 2 connexion(s) jetee(s) avant mesure
+tcpdump actif sur eth0 -> /sslkeys/block.pcap
+QUIC keys will be stored in: /sslkeys/sslkeys_client_ed25519_hqc128.log
+Execution 1 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x7e0068050be0] Starting...
+[strm][0x7e0068050be0] Sending data...
+[strm][0x7e0068050be0] Data sent
+[strm][0x7e0068050be0] Data received
+[strm][0x7e0068050be0] Peer shut down
+[strm][0x7e0068050be0] All done
+Handshake duration: 35.63 ms
+App-bytes: 100
+App-ready duration: 36.66 ms
+Resumed: 0
+Rx-bytes: 7415
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 2 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x789590050be0] Starting...
+[strm][0x789590050be0] Sending data...
+[strm][0x789590050be0] Data sent
+[strm][0x789590050be0] Data received
+[strm][0x789590050be0] Peer shut down
+[strm][0x789590050be0] All done
+Handshake duration: 34.48 ms
+App-bytes: 100
+App-ready duration: 35.50 ms
+Resumed: 0
+Rx-bytes: 7415
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 3 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x7bf694050be0] Starting...
+[strm][0x7bf694050be0] Sending data...
+[strm][0x7bf694050be0] Data sent
+[strm][0x7bf694050be0] Data received
+[strm][0x7bf694050be0] Peer shut down
+[strm][0x7bf694050be0] All done
+Handshake duration: 35.06 ms
+App-bytes: 100
+App-ready duration: 36.17 ms
+Resumed: 0
+Rx-bytes: 7415
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 4 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x76107c050be0] Starting...
+[strm][0x76107c050be0] Sending data...
+[strm][0x76107c050be0] Data sent
+[strm][0x76107c050be0] Data received
+[strm][0x76107c050be0] Peer shut down
+[strm][0x76107c050be0] All done
+Handshake duration: 35.56 ms
+App-bytes: 100
+App-ready duration: 36.59 ms
+Resumed: 0
+Rx-bytes: 7415
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 5 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x7df208050be0] Starting...
+[strm][0x7df208050be0] Sending data...
+[strm][0x7df208050be0] Data sent
+[strm][0x7df208050be0] Data received
+[strm][0x7df208050be0] Peer shut down
+[strm][0x7df208050be0] All done
+Handshake duration: 33.83 ms
+App-bytes: 100
+App-ready duration: 34.84 ms
+Resumed: 0
+Rx-bytes: 7415
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 6 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x7f66bc050be0] Starting...
+[strm][0x7f66bc050be0] Sending data...
+[strm][0x7f66bc050be0] Data sent
+[strm][0x7f66bc050be0] Data received
+[strm][0x7f66bc050be0] Peer shut down
+[strm][0x7f66bc050be0] All done
+Handshake duration: 33.96 ms
+App-bytes: 100
+App-ready duration: 35.00 ms
+Resumed: 0
+Rx-bytes: 7415
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 7 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x7c717c050be0] Starting...
+[strm][0x7c717c050be0] Sending data...
+[strm][0x7c717c050be0] Data sent
+[strm][0x7c717c050be0] Data received
+[strm][0x7c717c050be0] Peer shut down
+[strm][0x7c717c050be0] All done
+Handshake duration: 34.02 ms
+App-bytes: 100
+App-ready duration: 35.08 ms
+Resumed: 0
+Rx-bytes: 7415
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 8 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x7586ec050be0] Starting...
+[strm][0x7586ec050be0] Sending data...
+[strm][0x7586ec050be0] Data sent
+[strm][0x7586ec050be0] Data received
+[strm][0x7586ec050be0] Peer shut down
+[strm][0x7586ec050be0] All done
+Handshake duration: 34.02 ms
+App-bytes: 100
+App-ready duration: 35.06 ms
+Resumed: 0
+Rx-bytes: 7415
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 9 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x748f48050be0] Starting...
+[strm][0x748f48050be0] Sending data...
+[strm][0x748f48050be0] Data sent
+[strm][0x748f48050be0] Data received
+[strm][0x748f48050be0] Peer shut down
+[strm][0x748f48050be0] All done
+Handshake duration: 34.13 ms
+App-bytes: 100
+App-ready duration: 35.18 ms
+Resumed: 0
+Rx-bytes: 7415
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 10 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x73a92c050be0] Starting...
+[strm][0x73a92c050be0] Sending data...
+[strm][0x73a92c050be0] Data sent
+[strm][0x73a92c050be0] Data received
+[strm][0x73a92c050be0] Peer shut down
+[strm][0x73a92c050be0] All done
+Handshake duration: 33.99 ms
+App-bytes: 100
+App-ready duration: 35.04 ms
+Resumed: 0
+Rx-bytes: 7415
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+tcpdump bilan (252545 octets dans /sslkeys/block.pcap) :
+272 packets captured
+272 packets received by filter
+0 packets dropped by kernel
+     Log de handshake enregistré dans /home/tolokoum/Documents/mldsa-mlkem-hqc-tls-quic-constrained-performance/captures_S2_phase0_QUIC_C/quic/single/none__padto1100__pcap/handshake_logs/handshake_quic_single_ed25519_hqc128_none__padto1100__pcap_block1of1.log
+     CPU/mémoire enregistrés dans /home/tolokoum/Documents/mldsa-mlkem-hqc-tls-quic-constrained-performance/captures_S2_phase0_QUIC_C/quic/single/none__padto1100__pcap/resource_usage/resource_usage_quic_single_none__padto1100__pcap.csv
+     Waiting  ... 
+   Shutting down server and impairments...
+Deleted Containers:
+1872c0e0b16a569475d75f8a73e4a3c345eff1365b74c9628e91ea1f09bc8fb1
+9441b79716e9cb9efa67012c3417efb80a390caeca07dde253dabeaed1a056f3
+
+Total reclaimed space: 24.58kB
+cert
+localNet
+✅  Cleanup complete. Tests finished. Bloc 1/1 terminé (graine 1247947464).
+>>> [bloc 1/1] cell P0S2_QUIC_C_pad12000  seed=853609776
+    env TOTAL_RUNS=10 ONLY_PAIRS=ed25519|hqc128 CERT_PAD_TARGET_DER=12000 PER_CONN_PCAP=1 Launcher_ext.sh both quic single nocapture none 0 0 1 1 853609776
+Découpage en blocs : 1 blocs de 10 runs -- ce lancement exécute le bloc 1/1.
+ONLY_PAIRS actif : 1 paire(s) au lieu de la matrice complete.
+*************************************
+Parameters valid. Starting with:
+  KEM Family:      both
+  Protocol:        quic
+  Auth Mode:       single
+  Capture Mode:    nocapture
+  Network Profile: none
+  Loss %:          0
+  Delay (ms):      0
+  Executions:      10 (micro_batches=1, 10 par tour)
+  Signature:       ed25519 secp384r1 secp521r1 mldsa44 mldsa65 mldsa87
+  KEMS Level 1:    P-256 x25519 p256_mlkem512 x25519_mlkem512 mlkem512 hqc128 p256_hqc128 x25519_hqc128
+  KEMS Level 3:    P-384 x448 p384_mlkem768 x448_mlkem768 mlkem768 hqc192 p384_hqc192 x448_hqc192
+  KEMS Level 5:    P-521 p521_mlkem1024 mlkem1024 hqc256 p521_hqc256
+*************************************
+Runnig on Linux
+Total reclaimed space: 0B
+Error response from daemon: get cert: no such volume
+Error response from daemon: network localNet not found
+exit status 1
+
+*************************************
+***NETWORK AND VOLUMEN **************
+*************************************
+5a119807a579bc7ede6f3fe06424c38b49998691a124b88cdf41578e1d04b9d7
+✅ Red localNet created.
+cert
+✅ Volumen cert created.
+*************************************
+Manifeste d'audit du bloc écrit dans /home/tolokoum/Documents/mldsa-mlkem-hqc-tls-quic-constrained-performance/captures_S2_phase0_QUIC_C/quic/single/none__padto12000__pcap/block_manifest_block1of1_seed853609776.log
+
+################ TOUR 1 / 1 (10 connexions par paire) ################
+
+****************
+ ==> SIG_ALG: ed25519  |  KEM: hqc128  |  bloc 1/1
+ ==> Creating Certs and Keys for ed25519
+Creating certificates
+Using default procedure for ed25519 (chain_depth=1 pad_bytes=0 pad_target_der=12000)
+-----
+-----
+Certificate request self-signature ok
+subject=CN=localhost
+Certificate request self-signature ok
+subject=CN=localhost
+Certificate request self-signature ok
+subject=CN=localhost
+  server: cible DER=12000 -> obtenu 12000 (pad=11667 octets)
+-----
+Certificate request self-signature ok
+subject=CN=user
+Certificate request self-signature ok
+subject=CN=user
+Certificate request self-signature ok
+subject=CN=user
+  user: cible DER=12000 -> obtenu 12000 (pad=11672 octets)
+sig=ed25519 chain_depth=1 pad_bytes=0 pad_target_der=12000
+der_bytes: root=322 intermediate=0 server_leaf=12000 user_leaf=12000 server_chain_sent=12000 user_chain_sent=12000
+Running /opt/oqssa/bin/doCert.sh with SIG_ALG=ed25519 and certificates created
+
+
+    Executing docker Server...
+093e7db799c0d8529bfde89eb48d09d2c67f366155242b89f1b5c4e657ea9f43
+    Buscando IP.. 
+    IP..  172.18.0.2
+   ↳ tc netem sur servidor : limit 1000 rate 100mbit
+     regle active : qdisc netem 8586: root refcnt 9 limit 1000 rate 100Mbit seed 11623923041923453858
+    Executing docker Client... 172.18.0.2
+c3f1e8506f5831098bc12449de9e56b2ab0b7b30c9d42f790fcf11b2bf5768f7
+cliente
+     Docker cliente executed ... 
+   ↳ tc netem sur cliente : limit 1000 rate 100mbit
+     regle active : qdisc netem 8587: root refcnt 9 limit 1000 rate 100Mbit seed 12307692597790336569
+
+**************************
+     Executing test  ... 
+Handshake timeout budget: 150s (identique TLS/QUIC)
+v3: RESUME=0 ZERORTT_ARM=0 CERT_COMP=default
+Applying netem rules to lo...
+Showing qdisc status for the interface: lo
+qdisc netem 8588: root refcnt 2 limit 1000 seed 8996307161527368305
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+Running ./perftestClientTlsQuic.sh with SIG_ALG=ed25519 and KEM_ALG=hqc128
+Warm-up: 2 connexion(s) jetee(s) avant mesure
+tcpdump actif sur eth0 -> /sslkeys/block.pcap
+QUIC keys will be stored in: /sslkeys/sslkeys_client_ed25519_hqc128.log
+Execution 1 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x709a5000f1b0] Starting...
+[strm][0x709a5000f1b0] Sending data...
+[strm][0x709a5000f1b0] Data sent
+[strm][0x709a5000f1b0] Data received
+[strm][0x709a5000f1b0] Peer shut down
+[strm][0x709a5000f1b0] All done
+Handshake duration: 34.30 ms
+App-bytes: 100
+App-ready duration: 35.37 ms
+Resumed: 0
+Rx-bytes: 18747
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 2 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x76db4c00f1b0] Starting...
+[strm][0x76db4c00f1b0] Sending data...
+[strm][0x76db4c00f1b0] Data sent
+[strm][0x76db4c00f1b0] Data received
+[strm][0x76db4c00f1b0] Peer shut down
+[strm][0x76db4c00f1b0] All done
+Handshake duration: 34.62 ms
+App-bytes: 100
+App-ready duration: 35.72 ms
+Resumed: 0
+Rx-bytes: 18747
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 3 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x7d80ac00f1b0] Starting...
+[strm][0x7d80ac00f1b0] Sending data...
+[strm][0x7d80ac00f1b0] Data sent
+[strm][0x7d80ac00f1b0] Data received
+[strm][0x7d80ac00f1b0] Peer shut down
+[strm][0x7d80ac00f1b0] All done
+Handshake duration: 34.20 ms
+App-bytes: 100
+App-ready duration: 35.23 ms
+Resumed: 0
+Rx-bytes: 18747
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 4 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x77ee0c00f1b0] Starting...
+[strm][0x77ee0c00f1b0] Sending data...
+[strm][0x77ee0c00f1b0] Data sent
+[strm][0x77ee0c00f1b0] Data received
+[strm][0x77ee0c00f1b0] Peer shut down
+[strm][0x77ee0c00f1b0] All done
+Handshake duration: 34.43 ms
+App-bytes: 100
+App-ready duration: 35.45 ms
+Resumed: 0
+Rx-bytes: 18747
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 5 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x76272800f1b0] Starting...
+[strm][0x76272800f1b0] Sending data...
+[strm][0x76272800f1b0] Data sent
+[strm][0x76272800f1b0] Data received
+[strm][0x76272800f1b0] Peer shut down
+[strm][0x76272800f1b0] All done
+Handshake duration: 34.40 ms
+App-bytes: 100
+App-ready duration: 35.53 ms
+Resumed: 0
+Rx-bytes: 18747
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 6 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x79c9e800f1b0] Starting...
+[strm][0x79c9e800f1b0] Sending data...
+[strm][0x79c9e800f1b0] Data sent
+[strm][0x79c9e800f1b0] Data received
+[strm][0x79c9e800f1b0] Peer shut down
+[strm][0x79c9e800f1b0] All done
+Handshake duration: 44.10 ms
+App-bytes: 100
+App-ready duration: 45.20 ms
+Resumed: 0
+Rx-bytes: 18742
+Tx-bytes: 9760
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 7 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x7b8bb000f1b0] Starting...
+[strm][0x7b8bb000f1b0] Sending data...
+[strm][0x7b8bb000f1b0] Data sent
+[strm][0x7b8bb000f1b0] Data received
+[strm][0x7b8bb000f1b0] Peer shut down
+[strm][0x7b8bb000f1b0] All done
+Handshake duration: 35.02 ms
+App-bytes: 100
+App-ready duration: 36.06 ms
+Resumed: 0
+Rx-bytes: 18747
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 8 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x7a264000f1b0] Starting...
+[strm][0x7a264000f1b0] Sending data...
+[strm][0x7a264000f1b0] Data sent
+[strm][0x7a264000f1b0] Data received
+[strm][0x7a264000f1b0] Peer shut down
+[strm][0x7a264000f1b0] All done
+Handshake duration: 34.72 ms
+App-bytes: 100
+App-ready duration: 35.76 ms
+Resumed: 0
+Rx-bytes: 18747
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 9 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x75a69000f1b0] Starting...
+[strm][0x75a69000f1b0] Sending data...
+[strm][0x75a69000f1b0] Data sent
+[strm][0x75a69000f1b0] Data received
+[strm][0x75a69000f1b0] Peer shut down
+[strm][0x75a69000f1b0] All done
+Handshake duration: 34.59 ms
+App-bytes: 100
+App-ready duration: 35.63 ms
+Resumed: 0
+Rx-bytes: 18747
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 10 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x7a498000f1b0] Starting...
+[strm][0x7a498000f1b0] Sending data...
+[strm][0x7a498000f1b0] Data sent
+[strm][0x7a498000f1b0] Data received
+[strm][0x7a498000f1b0] Peer shut down
+[strm][0x7a498000f1b0] All done
+Handshake duration: 34.31 ms
+App-bytes: 100
+App-ready duration: 35.33 ms
+Resumed: 0
+Rx-bytes: 18747
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+tcpdump bilan (364006 octets dans /sslkeys/block.pcap) :
+360 packets captured
+360 packets received by filter
+0 packets dropped by kernel
+     Log de handshake enregistré dans /home/tolokoum/Documents/mldsa-mlkem-hqc-tls-quic-constrained-performance/captures_S2_phase0_QUIC_C/quic/single/none__padto12000__pcap/handshake_logs/handshake_quic_single_ed25519_hqc128_none__padto12000__pcap_block1of1.log
+     CPU/mémoire enregistrés dans /home/tolokoum/Documents/mldsa-mlkem-hqc-tls-quic-constrained-performance/captures_S2_phase0_QUIC_C/quic/single/none__padto12000__pcap/resource_usage/resource_usage_quic_single_none__padto12000__pcap.csv
+     Waiting  ... 
+   Shutting down server and impairments...
+Deleted Containers:
+c3f1e8506f5831098bc12449de9e56b2ab0b7b30c9d42f790fcf11b2bf5768f7
+093e7db799c0d8529bfde89eb48d09d2c67f366155242b89f1b5c4e657ea9f43
+
+Total reclaimed space: 24.58kB
+cert
+localNet
+✅  Cleanup complete. Tests finished. Bloc 1/1 terminé (graine 853609776).
+>>> [bloc 1/1] cell P0S2_QUIC_C_base  seed=1641741727
+    env TOTAL_RUNS=10 ONLY_PAIRS=ed25519|hqc128,mldsa44|hqc128 PER_CONN_PCAP=1 Launcher_ext.sh both quic single nocapture none 0 0 1 1 1641741727
+Découpage en blocs : 1 blocs de 10 runs -- ce lancement exécute le bloc 1/1.
+ONLY_PAIRS actif : 2 paire(s) au lieu de la matrice complete.
+*************************************
+Parameters valid. Starting with:
+  KEM Family:      both
+  Protocol:        quic
+  Auth Mode:       single
+  Capture Mode:    nocapture
+  Network Profile: none
+  Loss %:          0
+  Delay (ms):      0
+  Executions:      10 (micro_batches=1, 10 par tour)
+  Signature:       ed25519 secp384r1 secp521r1 mldsa44 mldsa65 mldsa87
+  KEMS Level 1:    P-256 x25519 p256_mlkem512 x25519_mlkem512 mlkem512 hqc128 p256_hqc128 x25519_hqc128
+  KEMS Level 3:    P-384 x448 p384_mlkem768 x448_mlkem768 mlkem768 hqc192 p384_hqc192 x448_hqc192
+  KEMS Level 5:    P-521 p521_mlkem1024 mlkem1024 hqc256 p521_hqc256
+*************************************
+Runnig on Linux
+Total reclaimed space: 0B
+Error response from daemon: get cert: no such volume
+Error response from daemon: network localNet not found
+exit status 1
+
+*************************************
+***NETWORK AND VOLUMEN **************
+*************************************
+ecf1f186c97eac938ed6afdb99e20a36de910c1e2c6b3c9313c9bba59ac91897
+✅ Red localNet created.
+cert
+✅ Volumen cert created.
+*************************************
+Manifeste d'audit du bloc écrit dans /home/tolokoum/Documents/mldsa-mlkem-hqc-tls-quic-constrained-performance/captures_S2_phase0_QUIC_C/quic/single/none__pcap/block_manifest_block1of1_seed1641741727.log
+
+################ TOUR 1 / 1 (10 connexions par paire) ################
+
+****************
+ ==> SIG_ALG: ed25519  |  KEM: hqc128  |  bloc 1/1
+ ==> Creating Certs and Keys for ed25519
+Creating certificates
+Using default procedure for ed25519 (chain_depth=1 pad_bytes=0 pad_target_der=0)
+-----
+-----
+Certificate request self-signature ok
+subject=CN=localhost
+-----
+Certificate request self-signature ok
+subject=CN=user
+sig=ed25519 chain_depth=1 pad_bytes=0 pad_target_der=0
+der_bytes: root=322 intermediate=0 server_leaf=304 user_leaf=299 server_chain_sent=304 user_chain_sent=299
+Running /opt/oqssa/bin/doCert.sh with SIG_ALG=ed25519 and certificates created
+
+
+    Executing docker Server...
+a1755e45ba194637986f8e5517fafa9ac41ed2cf5fdaf862c86412d5cd322cc1
+    Buscando IP.. 
+    IP..  172.18.0.2
+   ↳ tc netem sur servidor : limit 1000 rate 100mbit
+     regle active : qdisc netem 858a: root refcnt 9 limit 1000 rate 100Mbit seed 17078922862383752198
+    Executing docker Client... 172.18.0.2
+78f5c791e4e7869fc572530fc6ad9b166d1d53d2384b47b5a5db0c12fcd09550
+cliente
+     Docker cliente executed ... 
+   ↳ tc netem sur cliente : limit 1000 rate 100mbit
+     regle active : qdisc netem 858b: root refcnt 9 limit 1000 rate 100Mbit seed 6282270622174072010
+
+**************************
+     Executing test  ... 
+Handshake timeout budget: 150s (identique TLS/QUIC)
+v3: RESUME=0 ZERORTT_ARM=0 CERT_COMP=default
+Applying netem rules to lo...
+Showing qdisc status for the interface: lo
+qdisc netem 858c: root refcnt 2 limit 1000 seed 7453133063215201211
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+Running ./perftestClientTlsQuic.sh with SIG_ALG=ed25519 and KEM_ALG=hqc128
+Warm-up: 2 connexion(s) jetee(s) avant mesure
+tcpdump actif sur eth0 -> /sslkeys/block.pcap
+QUIC keys will be stored in: /sslkeys/sslkeys_client_ed25519_hqc128.log
+Execution 1 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x7c2b9c062a10] Starting...
+[strm][0x7c2b9c062a10] Sending data...
+[strm][0x7c2b9c062a10] Data sent
+[strm][0x7c2b9c062a10] Data received
+[strm][0x7c2b9c062a10] Peer shut down
+[strm][0x7c2b9c062a10] All done
+Handshake duration: 34.21 ms
+App-bytes: 100
+App-ready duration: 35.36 ms
+Resumed: 0
+Rx-bytes: 6572
+Tx-bytes: 7320
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 2 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x759fc8062a10] Starting...
+[strm][0x759fc8062a10] Sending data...
+[strm][0x759fc8062a10] Data sent
+[strm][0x759fc8062a10] Data received
+[strm][0x759fc8062a10] Peer shut down
+[strm][0x759fc8062a10] All done
+Handshake duration: 34.05 ms
+App-bytes: 100
+App-ready duration: 35.18 ms
+Resumed: 0
+Rx-bytes: 6577
+Tx-bytes: 7320
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 3 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x79c8d4050be0] Starting...
+[strm][0x79c8d4050be0] Sending data...
+[strm][0x79c8d4050be0] Data sent
+[strm][0x79c8d4050be0] Data received
+[strm][0x79c8d4050be0] Peer shut down
+[strm][0x79c8d4050be0] All done
+Handshake duration: 33.81 ms
+App-bytes: 100
+App-ready duration: 34.86 ms
+Resumed: 0
+Rx-bytes: 6577
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 4 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x7b1410062a10] Starting...
+[strm][0x7b1410062a10] Sending data...
+[strm][0x7b1410062a10] Data sent
+[strm][0x7b1410062a10] Data received
+[strm][0x7b1410062a10] Peer shut down
+[strm][0x7b1410062a10] All done
+Handshake duration: 33.80 ms
+App-bytes: 100
+App-ready duration: 34.95 ms
+Resumed: 0
+Rx-bytes: 6577
+Tx-bytes: 7320
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 5 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x7ff940062a10] Starting...
+[strm][0x7ff940062a10] Sending data...
+[strm][0x7ff940062a10] Data sent
+[strm][0x7ff940062a10] Data received
+[strm][0x7ff940062a10] Peer shut down
+[strm][0x7ff940062a10] All done
+Handshake duration: 33.80 ms
+App-bytes: 100
+App-ready duration: 34.96 ms
+Resumed: 0
+Rx-bytes: 6577
+Tx-bytes: 7320
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 6 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x79b20c062a10] Starting...
+[strm][0x79b20c062a10] Sending data...
+[strm][0x79b20c062a10] Data sent
+[strm][0x79b20c062a10] Data received
+[strm][0x79b20c062a10] Peer shut down
+[strm][0x79b20c062a10] All done
+Handshake duration: 33.77 ms
+App-bytes: 100
+App-ready duration: 34.87 ms
+Resumed: 0
+Rx-bytes: 6577
+Tx-bytes: 7320
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 7 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x7c9e30062a10] Starting...
+[strm][0x7c9e30062a10] Sending data...
+[strm][0x7c9e30062a10] Data sent
+[strm][0x7c9e30062a10] Data received
+[strm][0x7c9e30062a10] Peer shut down
+[strm][0x7c9e30062a10] All done
+Handshake duration: 33.77 ms
+App-bytes: 100
+App-ready duration: 34.93 ms
+Resumed: 0
+Rx-bytes: 6577
+Tx-bytes: 7320
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 8 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x779a30062a10] Starting...
+[strm][0x779a30062a10] Sending data...
+[strm][0x779a30062a10] Data sent
+[strm][0x779a30062a10] Data received
+[strm][0x779a30062a10] Peer shut down
+[strm][0x779a30062a10] All done
+Handshake duration: 33.76 ms
+App-bytes: 100
+App-ready duration: 34.89 ms
+Resumed: 0
+Rx-bytes: 6577
+Tx-bytes: 7320
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 9 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x7fcd2c062a10] Starting...
+[strm][0x7fcd2c062a10] Sending data...
+[strm][0x7fcd2c062a10] Data sent
+[strm][0x7fcd2c062a10] Data received
+[strm][0x7fcd2c062a10] Peer shut down
+[strm][0x7fcd2c062a10] All done
+Handshake duration: 34.30 ms
+App-bytes: 100
+App-ready duration: 35.39 ms
+Resumed: 0
+Rx-bytes: 6577
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 10 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x7be70c062a10] Starting...
+[strm][0x7be70c062a10] Sending data...
+[strm][0x7be70c062a10] Data sent
+[strm][0x7be70c062a10] Data received
+[strm][0x7be70c062a10] Peer shut down
+[strm][0x7be70c062a10] All done
+Handshake duration: 33.92 ms
+App-bytes: 100
+App-ready duration: 35.05 ms
+Resumed: 0
+Rx-bytes: 6577
+Tx-bytes: 7320
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+tcpdump bilan (242131 octets dans /sslkeys/block.pcap) :
+253 packets captured
+253 packets received by filter
+0 packets dropped by kernel
+     Log de handshake enregistré dans /home/tolokoum/Documents/mldsa-mlkem-hqc-tls-quic-constrained-performance/captures_S2_phase0_QUIC_C/quic/single/none__pcap/handshake_logs/handshake_quic_single_ed25519_hqc128_none__pcap_block1of1.log
+     CPU/mémoire enregistrés dans /home/tolokoum/Documents/mldsa-mlkem-hqc-tls-quic-constrained-performance/captures_S2_phase0_QUIC_C/quic/single/none__pcap/resource_usage/resource_usage_quic_single_none__pcap.csv
+     Waiting  ... 
+   Shutting down server and impairments...
+
+****************
+ ==> SIG_ALG: mldsa44  |  KEM: hqc128  |  bloc 1/1
+ ==> Creating Certs and Keys for mldsa44
+Creating certificates
+Using default procedure for mldsa44 (chain_depth=1 pad_bytes=0 pad_target_der=0)
+-----
+-----
+Certificate request self-signature ok
+subject=CN=localhost
+-----
+Certificate request self-signature ok
+subject=CN=user
+sig=mldsa44 chain_depth=1 pad_bytes=0 pad_target_der=0
+der_bytes: root=3983 intermediate=0 server_leaf=3965 user_leaf=3960 server_chain_sent=3965 user_chain_sent=3960
+Running /opt/oqssa/bin/doCert.sh with SIG_ALG=mldsa44 and certificates created
+
+
+    Executing docker Server...
+servidor
+cliente
+59412b3538eb1bbacad5365642fcba9b7c45b70862ae3c90f38b93577488e6cc
+    Buscando IP.. 
+    IP..  172.18.0.2
+   ↳ tc netem sur servidor : limit 1000 rate 100mbit
+     regle active : qdisc netem 858e: root refcnt 9 limit 1000 rate 100Mbit seed 17209891792729975927
+    Executing docker Client... 172.18.0.2
+3be09a0bdaec0cb0c01ce31d5112870fb4f92085863e6c560b855ca43aa8b0fd
+cliente
+     Docker cliente executed ... 
+   ↳ tc netem sur cliente : limit 1000 rate 100mbit
+     regle active : qdisc netem 858f: root refcnt 9 limit 1000 rate 100Mbit seed 17756821225927970770
+
+**************************
+     Executing test  ... 
+Handshake timeout budget: 150s (identique TLS/QUIC)
+v3: RESUME=0 ZERORTT_ARM=0 CERT_COMP=default
+Applying netem rules to lo...
+Showing qdisc status for the interface: lo
+qdisc netem 8590: root refcnt 2 limit 1000 seed 7596324901153212140
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+Running ./perftestClientTlsQuic.sh with SIG_ALG=mldsa44 and KEM_ALG=hqc128
+Warm-up: 2 connexion(s) jetee(s) avant mesure
+tcpdump actif sur eth0 -> /sslkeys/block.pcap
+QUIC keys will be stored in: /sslkeys/sslkeys_client_mldsa44_hqc128.log
+Execution 1 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_mldsa44_hqc128.log
+[strm][0x757c5000f1b0] Starting...
+[strm][0x757c5000f1b0] Sending data...
+[strm][0x757c5000f1b0] Data sent
+[strm][0x757c5000f1b0] Data received
+[strm][0x757c5000f1b0] Peer shut down
+[strm][0x757c5000f1b0] All done
+Handshake duration: 33.82 ms
+App-bytes: 100
+App-ready duration: 34.86 ms
+Resumed: 0
+Rx-bytes: 13432
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 2 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_mldsa44_hqc128.log
+[strm][0x72b16400f1b0] Starting...
+[strm][0x72b16400f1b0] Sending data...
+[strm][0x72b16400f1b0] Data sent
+[strm][0x72b16400f1b0] Data received
+[strm][0x72b16400f1b0] Peer shut down
+[strm][0x72b16400f1b0] All done
+Handshake duration: 33.64 ms
+App-bytes: 100
+App-ready duration: 34.65 ms
+Resumed: 0
+Rx-bytes: 13432
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 3 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_mldsa44_hqc128.log
+[strm][0x7d472000f1b0] Starting...
+[strm][0x7d472000f1b0] Sending data...
+[strm][0x7d472000f1b0] Data sent
+[strm][0x7d472000f1b0] Data received
+[strm][0x7d472000f1b0] Peer shut down
+[strm][0x7d472000f1b0] All done
+Handshake duration: 33.82 ms
+App-bytes: 100
+App-ready duration: 34.83 ms
+Resumed: 0
+Rx-bytes: 13432
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 4 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_mldsa44_hqc128.log
+[strm][0x71123000f1b0] Starting...
+[strm][0x71123000f1b0] Sending data...
+[strm][0x71123000f1b0] Data sent
+[strm][0x71123000f1b0] Data received
+[strm][0x71123000f1b0] Peer shut down
+[strm][0x71123000f1b0] All done
+Handshake duration: 34.09 ms
+App-bytes: 100
+App-ready duration: 35.18 ms
+Resumed: 0
+Rx-bytes: 13432
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 5 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_mldsa44_hqc128.log
+[strm][0x7db66000f1b0] Starting...
+[strm][0x7db66000f1b0] Sending data...
+[strm][0x7db66000f1b0] Data sent
+[strm][0x7db66000f1b0] Data received
+[strm][0x7db66000f1b0] Peer shut down
+[strm][0x7db66000f1b0] All done
+Handshake duration: 33.83 ms
+App-bytes: 100
+App-ready duration: 34.86 ms
+Resumed: 0
+Rx-bytes: 13432
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 6 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_mldsa44_hqc128.log
+[strm][0x7040fc00f1b0] Starting...
+[strm][0x7040fc00f1b0] Sending data...
+[strm][0x7040fc00f1b0] Data sent
+[strm][0x7040fc00f1b0] Data received
+[strm][0x7040fc00f1b0] Peer shut down
+[strm][0x7040fc00f1b0] All done
+Handshake duration: 33.94 ms
+App-bytes: 100
+App-ready duration: 34.92 ms
+Resumed: 0
+Rx-bytes: 13432
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 7 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_mldsa44_hqc128.log
+[strm][0x7ba1f000f1b0] Starting...
+[strm][0x7ba1f000f1b0] Sending data...
+[strm][0x7ba1f000f1b0] Data sent
+[strm][0x7ba1f000f1b0] Data received
+[strm][0x7ba1f000f1b0] Peer shut down
+[strm][0x7ba1f000f1b0] All done
+Handshake duration: 34.38 ms
+App-bytes: 100
+App-ready duration: 35.41 ms
+Resumed: 0
+Rx-bytes: 13432
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 8 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_mldsa44_hqc128.log
+[strm][0x7554e800f1b0] Starting...
+[strm][0x7554e800f1b0] Sending data...
+[strm][0x7554e800f1b0] Data sent
+[strm][0x7554e800f1b0] Data received
+[strm][0x7554e800f1b0] Peer shut down
+[strm][0x7554e800f1b0] All done
+Handshake duration: 33.66 ms
+App-bytes: 100
+App-ready duration: 34.65 ms
+Resumed: 0
+Rx-bytes: 13432
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 9 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_mldsa44_hqc128.log
+[strm][0x77f57c00f1b0] Starting...
+[strm][0x77f57c00f1b0] Sending data...
+[strm][0x77f57c00f1b0] Data sent
+[strm][0x77f57c00f1b0] Data received
+[strm][0x77f57c00f1b0] Peer shut down
+[strm][0x77f57c00f1b0] All done
+Handshake duration: 34.20 ms
+App-bytes: 100
+App-ready duration: 35.21 ms
+Resumed: 0
+Rx-bytes: 13432
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 10 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_mldsa44_hqc128.log
+[strm][0x76144c00f1b0] Starting...
+[strm][0x76144c00f1b0] Sending data...
+[strm][0x76144c00f1b0] Data sent
+[strm][0x76144c00f1b0] Data received
+[strm][0x76144c00f1b0] Peer shut down
+[strm][0x76144c00f1b0] All done
+Handshake duration: 45.68 ms
+App-bytes: 100
+App-ready duration: 46.88 ms
+Resumed: 0
+Rx-bytes: 13432
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+tcpdump bilan (305199 octets dans /sslkeys/block.pcap) :
+307 packets captured
+307 packets received by filter
+0 packets dropped by kernel
+     Log de handshake enregistré dans /home/tolokoum/Documents/mldsa-mlkem-hqc-tls-quic-constrained-performance/captures_S2_phase0_QUIC_C/quic/single/none__pcap/handshake_logs/handshake_quic_single_mldsa44_hqc128_none__pcap_block1of1.log
+     CPU/mémoire enregistrés dans /home/tolokoum/Documents/mldsa-mlkem-hqc-tls-quic-constrained-performance/captures_S2_phase0_QUIC_C/quic/single/none__pcap/resource_usage/resource_usage_quic_single_none__pcap.csv
+     Waiting  ... 
+   Shutting down server and impairments...
+Deleted Containers:
+3be09a0bdaec0cb0c01ce31d5112870fb4f92085863e6c560b855ca43aa8b0fd
+59412b3538eb1bbacad5365642fcba9b7c45b70862ae3c90f38b93577488e6cc
+
+Total reclaimed space: 24.58kB
+cert
+localNet
+✅  Cleanup complete. Tests finished. Bloc 1/1 terminé (graine 1641741727).
+>>> [bloc 1/1] cell P0S2_QUIC_C_pad1800  seed=1116097091
+    env TOTAL_RUNS=10 ONLY_PAIRS=ed25519|hqc128 CERT_PAD_TARGET_DER=1800 PER_CONN_PCAP=1 Launcher_ext.sh both quic single nocapture none 0 0 1 1 1116097091
+Découpage en blocs : 1 blocs de 10 runs -- ce lancement exécute le bloc 1/1.
+ONLY_PAIRS actif : 1 paire(s) au lieu de la matrice complete.
+*************************************
+Parameters valid. Starting with:
+  KEM Family:      both
+  Protocol:        quic
+  Auth Mode:       single
+  Capture Mode:    nocapture
+  Network Profile: none
+  Loss %:          0
+  Delay (ms):      0
+  Executions:      10 (micro_batches=1, 10 par tour)
+  Signature:       ed25519 secp384r1 secp521r1 mldsa44 mldsa65 mldsa87
+  KEMS Level 1:    P-256 x25519 p256_mlkem512 x25519_mlkem512 mlkem512 hqc128 p256_hqc128 x25519_hqc128
+  KEMS Level 3:    P-384 x448 p384_mlkem768 x448_mlkem768 mlkem768 hqc192 p384_hqc192 x448_hqc192
+  KEMS Level 5:    P-521 p521_mlkem1024 mlkem1024 hqc256 p521_hqc256
+*************************************
+Runnig on Linux
+Total reclaimed space: 0B
+Error response from daemon: get cert: no such volume
+Error response from daemon: network localNet not found
+exit status 1
+
+*************************************
+***NETWORK AND VOLUMEN **************
+*************************************
+1b824842837e2cfaba757d6f652cc3666d540c0ed2e6dfdd7dc3a07831be7d5b
+✅ Red localNet created.
+cert
+✅ Volumen cert created.
+*************************************
+Manifeste d'audit du bloc écrit dans /home/tolokoum/Documents/mldsa-mlkem-hqc-tls-quic-constrained-performance/captures_S2_phase0_QUIC_C/quic/single/none__padto1800__pcap/block_manifest_block1of1_seed1116097091.log
+
+################ TOUR 1 / 1 (10 connexions par paire) ################
+
+****************
+ ==> SIG_ALG: ed25519  |  KEM: hqc128  |  bloc 1/1
+ ==> Creating Certs and Keys for ed25519
+Creating certificates
+Using default procedure for ed25519 (chain_depth=1 pad_bytes=0 pad_target_der=1800)
+-----
+-----
+Certificate request self-signature ok
+subject=CN=localhost
+Certificate request self-signature ok
+subject=CN=localhost
+Certificate request self-signature ok
+subject=CN=localhost
+  server: cible DER=1800 -> obtenu 1800 (pad=1467 octets)
+-----
+Certificate request self-signature ok
+subject=CN=user
+Certificate request self-signature ok
+subject=CN=user
+Certificate request self-signature ok
+subject=CN=user
+  user: cible DER=1800 -> obtenu 1800 (pad=1472 octets)
+sig=ed25519 chain_depth=1 pad_bytes=0 pad_target_der=1800
+der_bytes: root=322 intermediate=0 server_leaf=1800 user_leaf=1800 server_chain_sent=1800 user_chain_sent=1800
+Running /opt/oqssa/bin/doCert.sh with SIG_ALG=ed25519 and certificates created
+
+
+    Executing docker Server...
+b64098001f3b3efbbe4d3680403ca217d5d35d4c98fcd9ac29dc2ab546370a9d
+    Buscando IP.. 
+    IP..  172.18.0.2
+   ↳ tc netem sur servidor : limit 1000 rate 100mbit
+     regle active : qdisc netem 8592: root refcnt 9 limit 1000 rate 100Mbit seed 963460062587907310
+    Executing docker Client... 172.18.0.2
+83634d055697745890b75a557348c89d2d38fb27a140e27925170f162ec819a2
+cliente
+     Docker cliente executed ... 
+   ↳ tc netem sur cliente : limit 1000 rate 100mbit
+     regle active : qdisc netem 8593: root refcnt 9 limit 1000 rate 100Mbit seed 14171659261335676482
+
+**************************
+     Executing test  ... 
+Handshake timeout budget: 150s (identique TLS/QUIC)
+v3: RESUME=0 ZERORTT_ARM=0 CERT_COMP=default
+Applying netem rules to lo...
+Showing qdisc status for the interface: lo
+qdisc netem 8594: root refcnt 2 limit 1000 seed 2316411389787403455
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+Running ./perftestClientTlsQuic.sh with SIG_ALG=ed25519 and KEM_ALG=hqc128
+Warm-up: 2 connexion(s) jetee(s) avant mesure
+tcpdump actif sur eth0 -> /sslkeys/block.pcap
+QUIC keys will be stored in: /sslkeys/sslkeys_client_ed25519_hqc128.log
+Execution 1 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x72271c050be0] Starting...
+[strm][0x72271c050be0] Sending data...
+[strm][0x72271c050be0] Data sent
+[strm][0x72271c050be0] Data received
+[strm][0x72271c050be0] Peer shut down
+[strm][0x72271c050be0] All done
+Handshake duration: 33.94 ms
+App-bytes: 100
+App-ready duration: 35.04 ms
+Resumed: 0
+Rx-bytes: 8116
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 2 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x737b68050be0] Starting...
+[strm][0x737b68050be0] Sending data...
+[strm][0x737b68050be0] Data sent
+[strm][0x737b68050be0] Data received
+[strm][0x737b68050be0] Peer shut down
+[strm][0x737b68050be0] All done
+Handshake duration: 33.98 ms
+App-bytes: 100
+App-ready duration: 34.97 ms
+Resumed: 0
+Rx-bytes: 8116
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 3 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x7712e8050be0] Starting...
+[strm][0x7712e8050be0] Sending data...
+[strm][0x7712e8050be0] Data sent
+[strm][0x7712e8050be0] Data received
+[strm][0x7712e8050be0] Peer shut down
+[strm][0x7712e8050be0] All done
+Handshake duration: 33.92 ms
+App-bytes: 100
+App-ready duration: 34.92 ms
+Resumed: 0
+Rx-bytes: 8116
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 4 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x799a64062a10] Starting...
+[strm][0x799a64062a10] Sending data...
+[strm][0x799a64062a10] Data sent
+[strm][0x799a64062a10] Data received
+[strm][0x799a64062a10] Peer shut down
+[strm][0x799a64062a10] All done
+Handshake duration: 34.35 ms
+App-bytes: 100
+App-ready duration: 35.41 ms
+Resumed: 0
+Rx-bytes: 8116
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 5 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x788f78050be0] Starting...
+[strm][0x788f78050be0] Sending data...
+[strm][0x788f78050be0] Data sent
+[strm][0x788f78050be0] Data received
+[strm][0x788f78050be0] Peer shut down
+[strm][0x788f78050be0] All done
+Handshake duration: 33.89 ms
+App-bytes: 100
+App-ready duration: 34.92 ms
+Resumed: 0
+Rx-bytes: 8116
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 6 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x7098d0050be0] Starting...
+[strm][0x7098d0050be0] Sending data...
+[strm][0x7098d0050be0] Data sent
+[strm][0x7098d0050be0] Data received
+[strm][0x7098d0050be0] Peer shut down
+[strm][0x7098d0050be0] All done
+Handshake duration: 34.12 ms
+App-bytes: 100
+App-ready duration: 35.17 ms
+Resumed: 0
+Rx-bytes: 8116
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 7 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x72b0dc050be0] Starting...
+[strm][0x72b0dc050be0] Sending data...
+[strm][0x72b0dc050be0] Data sent
+[strm][0x72b0dc050be0] Data received
+[strm][0x72b0dc050be0] Peer shut down
+[strm][0x72b0dc050be0] All done
+Handshake duration: 33.97 ms
+App-bytes: 100
+App-ready duration: 35.02 ms
+Resumed: 0
+Rx-bytes: 8116
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 8 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x7a046c050be0] Starting...
+[strm][0x7a046c050be0] Sending data...
+[strm][0x7a046c050be0] Data sent
+[strm][0x7a046c050be0] Data received
+[strm][0x7a046c050be0] Peer shut down
+[strm][0x7a046c050be0] All done
+Handshake duration: 33.92 ms
+App-bytes: 100
+App-ready duration: 34.93 ms
+Resumed: 0
+Rx-bytes: 8116
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 9 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x77d708050be0] Starting...
+[strm][0x77d708050be0] Sending data...
+[strm][0x77d708050be0] Data sent
+[strm][0x77d708050be0] Data received
+[strm][0x77d708050be0] Peer shut down
+[strm][0x77d708050be0] All done
+Handshake duration: 34.08 ms
+App-bytes: 100
+App-ready duration: 35.16 ms
+Resumed: 0
+Rx-bytes: 8116
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 10 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x790344050be0] Starting...
+[strm][0x790344050be0] Sending data...
+[strm][0x790344050be0] Data sent
+[strm][0x790344050be0] Data received
+[strm][0x790344050be0] Peer shut down
+[strm][0x790344050be0] All done
+Handshake duration: 33.98 ms
+App-bytes: 100
+App-ready duration: 35.00 ms
+Resumed: 0
+Rx-bytes: 8116
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+tcpdump bilan (263963 octets dans /sslkeys/block.pcap) :
+279 packets captured
+279 packets received by filter
+0 packets dropped by kernel
+     Log de handshake enregistré dans /home/tolokoum/Documents/mldsa-mlkem-hqc-tls-quic-constrained-performance/captures_S2_phase0_QUIC_C/quic/single/none__padto1800__pcap/handshake_logs/handshake_quic_single_ed25519_hqc128_none__padto1800__pcap_block1of1.log
+     CPU/mémoire enregistrés dans /home/tolokoum/Documents/mldsa-mlkem-hqc-tls-quic-constrained-performance/captures_S2_phase0_QUIC_C/quic/single/none__padto1800__pcap/resource_usage/resource_usage_quic_single_none__padto1800__pcap.csv
+     Waiting  ... 
+   Shutting down server and impairments...
+Deleted Containers:
+83634d055697745890b75a557348c89d2d38fb27a140e27925170f162ec819a2
+b64098001f3b3efbbe4d3680403ca217d5d35d4c98fcd9ac29dc2ab546370a9d
+
+Total reclaimed space: 24.58kB
+cert
+localNet
+✅  Cleanup complete. Tests finished. Bloc 1/1 terminé (graine 1116097091).
+>>> [bloc 1/1] cell P0S2_QUIC_C_pad2400  seed=249813326
+    env TOTAL_RUNS=10 ONLY_PAIRS=ed25519|hqc128 CERT_PAD_TARGET_DER=2400 PER_CONN_PCAP=1 Launcher_ext.sh both quic single nocapture none 0 0 1 1 249813326
+Découpage en blocs : 1 blocs de 10 runs -- ce lancement exécute le bloc 1/1.
+ONLY_PAIRS actif : 1 paire(s) au lieu de la matrice complete.
+*************************************
+Parameters valid. Starting with:
+  KEM Family:      both
+  Protocol:        quic
+  Auth Mode:       single
+  Capture Mode:    nocapture
+  Network Profile: none
+  Loss %:          0
+  Delay (ms):      0
+  Executions:      10 (micro_batches=1, 10 par tour)
+  Signature:       ed25519 secp384r1 secp521r1 mldsa44 mldsa65 mldsa87
+  KEMS Level 1:    P-256 x25519 p256_mlkem512 x25519_mlkem512 mlkem512 hqc128 p256_hqc128 x25519_hqc128
+  KEMS Level 3:    P-384 x448 p384_mlkem768 x448_mlkem768 mlkem768 hqc192 p384_hqc192 x448_hqc192
+  KEMS Level 5:    P-521 p521_mlkem1024 mlkem1024 hqc256 p521_hqc256
+*************************************
+Runnig on Linux
+Total reclaimed space: 0B
+Error response from daemon: get cert: no such volume
+Error response from daemon: network localNet not found
+exit status 1
+
+*************************************
+***NETWORK AND VOLUMEN **************
+*************************************
+00106daa1c25668c2d6d9b041958b0ca925910d94e181f947346962f99c6f0d4
+✅ Red localNet created.
+cert
+✅ Volumen cert created.
+*************************************
+Manifeste d'audit du bloc écrit dans /home/tolokoum/Documents/mldsa-mlkem-hqc-tls-quic-constrained-performance/captures_S2_phase0_QUIC_C/quic/single/none__padto2400__pcap/block_manifest_block1of1_seed249813326.log
+
+################ TOUR 1 / 1 (10 connexions par paire) ################
+
+****************
+ ==> SIG_ALG: ed25519  |  KEM: hqc128  |  bloc 1/1
+ ==> Creating Certs and Keys for ed25519
+Creating certificates
+Using default procedure for ed25519 (chain_depth=1 pad_bytes=0 pad_target_der=2400)
+-----
+-----
+Certificate request self-signature ok
+subject=CN=localhost
+Certificate request self-signature ok
+subject=CN=localhost
+Certificate request self-signature ok
+subject=CN=localhost
+  server: cible DER=2400 -> obtenu 2400 (pad=2067 octets)
+-----
+Certificate request self-signature ok
+subject=CN=user
+Certificate request self-signature ok
+subject=CN=user
+Certificate request self-signature ok
+subject=CN=user
+  user: cible DER=2400 -> obtenu 2400 (pad=2072 octets)
+sig=ed25519 chain_depth=1 pad_bytes=0 pad_target_der=2400
+der_bytes: root=322 intermediate=0 server_leaf=2400 user_leaf=2400 server_chain_sent=2400 user_chain_sent=2400
+Running /opt/oqssa/bin/doCert.sh with SIG_ALG=ed25519 and certificates created
+
+
+    Executing docker Server...
+2a7c1f8dbc3fb2dbcbe01153ff224746460e18b96c0e65422fb7a57b32aaf344
+    Buscando IP.. 
+    IP..  172.18.0.2
+   ↳ tc netem sur servidor : limit 1000 rate 100mbit
+     regle active : qdisc netem 8596: root refcnt 9 limit 1000 rate 100Mbit seed 13444446151063496880
+    Executing docker Client... 172.18.0.2
+a0eff834c7709de84d841b8987a1d2bdab4685a6bb27b9077965a8ee47018f21
+cliente
+     Docker cliente executed ... 
+   ↳ tc netem sur cliente : limit 1000 rate 100mbit
+     regle active : qdisc netem 8597: root refcnt 9 limit 1000 rate 100Mbit seed 9250970300747968002
+
+**************************
+     Executing test  ... 
+Handshake timeout budget: 150s (identique TLS/QUIC)
+v3: RESUME=0 ZERORTT_ARM=0 CERT_COMP=default
+Applying netem rules to lo...
+Showing qdisc status for the interface: lo
+qdisc netem 8598: root refcnt 2 limit 1000 seed 5194616771163864504
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+Running ./perftestClientTlsQuic.sh with SIG_ALG=ed25519 and KEM_ALG=hqc128
+Warm-up: 2 connexion(s) jetee(s) avant mesure
+tcpdump actif sur eth0 -> /sslkeys/block.pcap
+QUIC keys will be stored in: /sslkeys/sslkeys_client_ed25519_hqc128.log
+Execution 1 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x7c1458050be0] Starting...
+[strm][0x7c1458050be0] Sending data...
+[strm][0x7c1458050be0] Data sent
+[strm][0x7c1458050be0] Data received
+[strm][0x7c1458050be0] Peer shut down
+[strm][0x7c1458050be0] All done
+Handshake duration: 34.15 ms
+App-bytes: 100
+App-ready duration: 35.17 ms
+Resumed: 0
+Rx-bytes: 8759
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 2 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x70aab4050be0] Starting...
+[strm][0x70aab4050be0] Sending data...
+[strm][0x70aab4050be0] Data sent
+[strm][0x70aab4050be0] Data received
+[strm][0x70aab4050be0] Peer shut down
+[strm][0x70aab4050be0] All done
+Handshake duration: 34.07 ms
+App-bytes: 100
+App-ready duration: 35.12 ms
+Resumed: 0
+Rx-bytes: 8759
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 3 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x79ab4c050be0] Starting...
+[strm][0x79ab4c050be0] Sending data...
+[strm][0x79ab4c050be0] Data sent
+[strm][0x79ab4c050be0] Data received
+[strm][0x79ab4c050be0] Peer shut down
+[strm][0x79ab4c050be0] All done
+Handshake duration: 34.08 ms
+App-bytes: 100
+App-ready duration: 35.11 ms
+Resumed: 0
+Rx-bytes: 8759
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 4 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x72a5dc050be0] Starting...
+[strm][0x72a5dc050be0] Sending data...
+[strm][0x72a5dc050be0] Data sent
+[strm][0x72a5dc050be0] Data received
+[strm][0x72a5dc050be0] Peer shut down
+[strm][0x72a5dc050be0] All done
+Handshake duration: 33.98 ms
+App-bytes: 100
+App-ready duration: 34.99 ms
+Resumed: 0
+Rx-bytes: 8759
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 5 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x7e773c050c60] Starting...
+[strm][0x7e773c050c60] Sending data...
+[strm][0x7e773c050c60] Data sent
+[strm][0x7e773c050c60] Data received
+[strm][0x7e773c050c60] Peer shut down
+[strm][0x7e773c050c60] All done
+Handshake duration: 34.25 ms
+App-bytes: 100
+App-ready duration: 35.23 ms
+Resumed: 0
+Rx-bytes: 8754
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 6 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x77992c050be0] Starting...
+[strm][0x77992c050be0] Sending data...
+[strm][0x77992c050be0] Data sent
+[strm][0x77992c050be0] Data received
+[strm][0x77992c050be0] Peer shut down
+[strm][0x77992c050be0] All done
+Handshake duration: 34.12 ms
+App-bytes: 100
+App-ready duration: 35.14 ms
+Resumed: 0
+Rx-bytes: 8759
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 7 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x700bdc050be0] Starting...
+[strm][0x700bdc050be0] Sending data...
+[strm][0x700bdc050be0] Data sent
+[strm][0x700bdc050be0] Data received
+[strm][0x700bdc050be0] Peer shut down
+[strm][0x700bdc050be0] All done
+Handshake duration: 34.63 ms
+App-bytes: 100
+App-ready duration: 35.66 ms
+Resumed: 0
+Rx-bytes: 8759
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 8 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x72fee4050be0] Starting...
+[strm][0x72fee4050be0] Sending data...
+[strm][0x72fee4050be0] Data sent
+[strm][0x72fee4050be0] Data received
+[strm][0x72fee4050be0] Peer shut down
+[strm][0x72fee4050be0] All done
+Handshake duration: 34.08 ms
+App-bytes: 100
+App-ready duration: 35.12 ms
+Resumed: 0
+Rx-bytes: 8759
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 9 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x752488050be0] Starting...
+[strm][0x752488050be0] Sending data...
+[strm][0x752488050be0] Data sent
+[strm][0x752488050be0] Data received
+[strm][0x752488050be0] Peer shut down
+[strm][0x752488050be0] All done
+Handshake duration: 33.95 ms
+App-bytes: 100
+App-ready duration: 34.96 ms
+Resumed: 0
+Rx-bytes: 8759
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+Execution 10 - QUIC Single
+Writing SSLKEYLOGFILE at /sslkeys/sslkeys_client_ed25519_hqc128.log
+[strm][0x73d7f8050be0] Starting...
+[strm][0x73d7f8050be0] Sending data...
+[strm][0x73d7f8050be0] Data sent
+[strm][0x73d7f8050be0] Data received
+[strm][0x73d7f8050be0] Peer shut down
+[strm][0x73d7f8050be0] All done
+Handshake duration: 33.98 ms
+App-bytes: 100
+App-ready duration: 34.98 ms
+Resumed: 0
+Rx-bytes: 8759
+Tx-bytes: 8540
+Ticket: 0
+Ticket-bytes: 0
+ZeroRTT-sent: 0
+tcpdump bilan (271049 octets dans /sslkeys/block.pcap) :
+290 packets captured
+290 packets received by filter
+0 packets dropped by kernel
+     Log de handshake enregistré dans /home/tolokoum/Documents/mldsa-mlkem-hqc-tls-quic-constrained-performance/captures_S2_phase0_QUIC_C/quic/single/none__padto2400__pcap/handshake_logs/handshake_quic_single_ed25519_hqc128_none__padto2400__pcap_block1of1.log
+     CPU/mémoire enregistrés dans /home/tolokoum/Documents/mldsa-mlkem-hqc-tls-quic-constrained-performance/captures_S2_phase0_QUIC_C/quic/single/none__padto2400__pcap/resource_usage/resource_usage_quic_single_none__padto2400__pcap.csv
+     Waiting  ... 
+   Shutting down server and impairments...
+Deleted Containers:
+a0eff834c7709de84d841b8987a1d2bdab4685a6bb27b9077965a8ee47018f21
+2a7c1f8dbc3fb2dbcbe01153ff224746460e18b96c0e65422fb7a57b32aaf344
+
+Total reclaimed space: 24.58kB
+cert
+localNet
+✅  Cleanup complete. Tests finished. Bloc 1/1 terminé (graine 249813326).
+Bloc 1 termine. Echecs journalises: 0 (voir /home/tolokoum/Documents/mldsa-mlkem-hqc-tls-quic-constrained-performance/campaign_state_S2_phase0_QUIC_C/state.csv).
+
+✅ run_campaign termine (blocs 1..1).

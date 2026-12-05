@@ -1,0 +1,30 @@
+=== PHASE 0 : realisabilite et tailles (aucune duree affichee) ===
+family     sig   pad  n  ok_rate  rx_median  flight_pred  rx_minus_pred   rel
+QUIC_C ed25519     0 10    1.000   6577.000     5363.900       1213.100 0.226
+QUIC_C ed25519  1100 10    1.000   7415.000     6189.300       1225.700 0.198
+QUIC_C ed25519  1800 10    1.000   8116.000     6915.200       1200.800 0.174
+QUIC_C ed25519  2400 10    1.000   8759.000     7537.400       1221.600 0.162
+QUIC_C ed25519  4800 10    1.000  11245.000    10026.200       1218.800 0.122
+QUIC_C ed25519 12000 10    1.000  18747.000    17492.600       1254.400 0.072
+QUIC_C mldsa44     0 10    1.000  13432.000    11603.500       1828.500 0.158
+
+TLS : cellules avec |Rx - vol predit| <= 10 o : 0 / 0
+Cellules avec taux de reussite < 100 % : []
+
+PCAP : 70 flux (7 fichiers)
+
+QUIC (pcap) :
+   kem     sig   pad  n      bc  n_cli  burst1_bytes  burst1_dgrams  burst2_bytes  ratio
+hqc128 ed25519     0 10 3660.00   3.00       1260.00           1.00      10555.00   0.34
+hqc128 ed25519  1100 10 3660.00   3.00       1260.00           1.00      11393.00   0.34
+hqc128 ed25519  1800 10 3660.00   3.00       1260.00           1.00      12094.00   0.34
+hqc128 ed25519  2400 10 3660.00   3.00       1260.00           1.00      12737.00   0.34
+hqc128 ed25519  4800 10 3660.00   3.00       1260.00           1.00      15223.00   0.34
+hqc128 ed25519 12000 10 3660.00   3.00       1260.00           1.00      21505.00   0.34
+hqc128 mldsa44     0 10 3660.00   3.00       1260.00           1.00      16190.00   0.34
+
+QUIC : tailles de datagrammes client = [(1220, 210)] ; serveur (ronde 1) = [(1260, 70)]
+QUIC : ecarts (salve 1 - vol predit) des cellules remplies non plafonnees : [-4929.3, -5655.2, -6277.4, -8766.2, -16232.6] ; mediane -6277.4
+
+=> ARGUMENTS A DONNER A predict_freeze.py (en plus de --tools et --out) :  --quic-dgram 1260 --bc hqc128=3660 --q-offset -6277
+   (valeur par defaut de --quic-dgram : 1220 ; ces valeurs sont des ECARTS par rapport au gel utilise ici : ['--quic-dgram 1260', '--bc hqc128=3660', '--q-offset -6277'])

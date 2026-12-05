@@ -1,0 +1,15 @@
+ATTENTION: pas de fichier de clés pour captures_S2_phase0_QUIC_C_rtt50/quic/single/delayonly_delay25ms__padto1100__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap
+ATTENTION: pas de fichier de clés pour captures_S2_phase0_QUIC_C_rtt50/quic/single/delayonly_delay25ms__padto12000__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap
+ATTENTION: pas de fichier de clés pour captures_S2_phase0_QUIC_C_rtt50/quic/single/delayonly_delay25ms__padto1800__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap
+ATTENTION: pas de fichier de clés pour captures_S2_phase0_QUIC_C_rtt50/quic/single/delayonly_delay25ms__padto2400__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap
+ATTENTION: pas de fichier de clés pour captures_S2_phase0_QUIC_C_rtt50/quic/single/delayonly_delay25ms__padto4800__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap
+ATTENTION: pas de fichier de clés pour captures_S2_phase0_QUIC_C_rtt50/quic/single/delayonly_delay25ms__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap
+ATTENTION: pas de fichier de clés pour captures_S2_phase0_QUIC_C_rtt50/quic/single/delayonly_delay25ms__pcap/pcap_perconn/block1of1/mldsa44_hqc128/block.pcap
+flux=7
+block.pcap: Bc=3660  3Bc=10980  S(tout)=7415  S(décompté MsQuic)=4671  ratio=2.026  excès=-3565  dgrammes>3R=0  non-déchiffrés=72
+block.pcap: Bc=3660  3Bc=10980  S(tout)=12212  S(décompté MsQuic)=4666  ratio=3.3366  excès=+1232  dgrammes>3R=2  non-déchiffrés=161
+block.pcap: Bc=3660  3Bc=10980  S(tout)=8111  S(décompté MsQuic)=4666  ratio=2.2161  excès=-2869  dgrammes>3R=0  non-déchiffrés=71
+block.pcap: Bc=3660  3Bc=10980  S(tout)=8754  S(décompté MsQuic)=4666  ratio=2.3918  excès=-2226  dgrammes>3R=0  non-déchiffrés=81
+block.pcap: Bc=3660  3Bc=10980  S(tout)=11240  S(décompté MsQuic)=4666  ratio=3.071  excès=+260  dgrammes>3R=2  non-déchiffrés=100
+block.pcap: Bc=3660  3Bc=10980  S(tout)=6572  S(décompté MsQuic)=4666  ratio=1.7956  excès=-4408  dgrammes>3R=0  non-déchiffrés=60
+block.pcap: Bc=3660  3Bc=10980  S(tout)=12212  S(décompté MsQuic)=4666  ratio=3.3366  excès=+1232  dgrammes>3R=2  non-déchiffrés=110

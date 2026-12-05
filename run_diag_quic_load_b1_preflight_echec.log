@@ -1,0 +1,5 @@
+Anti-veille : systemd-inhibit actif pendant toute la campagne (veille/hibernation/capot bloques).
+Plan: 1 cellule(s) | N_BLOCKS=5 | blocs 1..1 | warm-up=5 | graine maitre=20261117
+Preflight: governor=powersave no_turbo=0
+❌ turbo actif (no_turbo=0 ; attendu 1). Corriger : echo 1 | sudo tee /sys/devices/system/cpu/intel_pstate/no_turbo   (a refaire apres un redemarrage ; verifier : cat /sys/devices/system/cpu/intel_pstate/no_turbo -> 1)  (ou ALLOW_TURBO=1 pour forcer, a declarer dans l'article)
+bash failed with exit status 1.

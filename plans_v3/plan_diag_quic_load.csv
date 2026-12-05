@@ -1,0 +1,2 @@
+cell_id,protocol,auth,kem_family,profile,loss,delay,total_runs,only_pairs,extra_env
+diag_quic_load_rtt0,quic,single,both,none,0,0,5,secp384r1|hqc192;mldsa65|hqc192;secp384r1|x448_mlkem768;mldsa65|x448_mlkem768,LOAD=1;CONC_LEVELS=16 32 64

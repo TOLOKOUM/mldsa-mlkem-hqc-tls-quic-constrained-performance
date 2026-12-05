@@ -1,0 +1,9 @@
+sig,kem,conc,tentatives,stade,close,tstatus,terr,perr,n,pct,dur_med_ms
+mldsa65,hqc192,16,2202,avant_CONNECTED,transport,0x6f,0x2,0x0,2,0.09,316.9
+mldsa65,hqc192,32,2456,avant_CONNECTED,transport,0x6f,0x2,0x0,239,9.73,302.0
+mldsa65,hqc192,64,3425,avant_CONNECTED,transport,0x6f,0x2,0x0,1136,33.17,698.5
+mldsa65,x448_mlkem768,64,26154,avant_CONNECTED,transport,0x6f,0x2,0x0,30,0.11,24.4
+secp384r1,hqc192,16,2175,avant_CONNECTED,transport,0x6f,0x2,0x0,12,0.55,175.1
+secp384r1,hqc192,32,2645,avant_CONNECTED,transport,0x6f,0x2,0x0,341,12.89,308.9
+secp384r1,hqc192,64,3641,avant_CONNECTED,transport,0x6f,0x2,0x0,1315,36.12,850.0
+secp384r1,x448_mlkem768,64,23899,avant_CONNECTED,transport,0x6f,0x2,0x0,57,0.24,42.0

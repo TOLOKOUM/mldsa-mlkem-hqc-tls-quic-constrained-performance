@@ -1,0 +1,2 @@
+# bloc=3 n_blocks=5 master_seed=20261117 block_seed=2877251596 date=2026-11-18T08:14:58+01:00
+diag_quic_load_rtt0

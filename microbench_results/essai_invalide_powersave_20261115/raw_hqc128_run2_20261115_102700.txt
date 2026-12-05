@@ -1,0 +1,10 @@
+Doing hqc128 keygen ops for 10s: 2587 hqc128 KEM keygen ops in 5.00s
+Doing hqc128 encaps ops for 10s: 1278 hqc128 KEM encaps ops in 5.00s
+Doing hqc128 decaps ops for 10s: 800 hqc128 KEM decaps ops in 5.00s
+version: 3.4.2-dev
+built on: Tue Oct 27 09:42:26 2026 UTC
+options: bn(64,64)
+compiler: gcc -fPIC -pthread -m64 -Wa,--noexecstack -Wall -O3 -DOPENSSL_USE_NODELETE -DL_ENDIAN -DOPENSSL_PIC -DOPENSSL_BUILDING_OPENSSL -DBROTLI -DZLIB -DZSTD -DNDEBUG
+CPUINFO: OPENSSL_ia32cap=0x7ffaf3bfffebffff:0x29c67af
+                               keygen    encaps    decaps keygens/s  encaps/s  decaps/s
+                     hqc128 0.001933s 0.003912s 0.006250s     517.4     255.6     160.0

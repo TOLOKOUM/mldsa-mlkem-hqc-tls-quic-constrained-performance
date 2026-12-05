@@ -1,0 +1,13 @@
+proto,tls_server,rtt,sig,kem,n_blocs_S,n_blocs,S_moyen_ms
+quic,quic,0.0,mldsa65,hqc192,20,20,39.876429806012716
+quic,quic,0.0,mldsa65,x448_mlkem768,20,20,3.2365415520935654
+quic,quic,0.0,secp384r1,hqc192,20,20,39.778012531676175
+quic,quic,0.0,secp384r1,x448_mlkem768,20,20,3.5404069089256858
+tls,mt,0.0,mldsa65,hqc192,4,20,39.72183042684616
+tls,mt,0.0,mldsa65,x448_mlkem768,19,20,2.9232619529587134
+tls,mt,0.0,secp384r1,hqc192,12,20,39.710404162354656
+tls,mt,0.0,secp384r1,x448_mlkem768,20,20,2.8860625861742877
+tls,stock,0.0,mldsa65,hqc192,0,20,
+tls,stock,0.0,mldsa65,x448_mlkem768,0,20,
+tls,stock,0.0,secp384r1,hqc192,0,20,
+tls,stock,0.0,secp384r1,x448_mlkem768,0,20,

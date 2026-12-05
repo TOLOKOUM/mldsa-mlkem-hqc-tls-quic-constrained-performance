@@ -1,0 +1,11 @@
+stream,B_c,A0_3Bc,server_bytes_round1,charged_bytes,uncharged_bytes,capped_by_allowance,last_datagram,allowance_before_last,allowance_end,check_charged_le_A0,check_last_eq_remaining_minus_headers,datagrams_with_unreadable_packets
+0,3660,10980,11240,9980,1260,False,220,1220,1000,True,,0
+1,3660,10980,11240,9980,1260,False,220,1220,1000,True,,0
+2,3660,10980,11245,9985,1260,False,225,1220,995,True,,0
+3,3660,10980,11245,9985,1260,False,225,1220,995,True,,0
+4,3660,10980,11245,9985,1260,False,225,1220,995,True,,0
+5,3660,10980,11240,9980,1260,False,220,1220,1000,True,,0
+6,3660,10980,11245,9985,1260,False,225,1220,995,True,,0
+7,3660,10980,11240,9980,1260,False,220,1220,1000,True,,0
+8,3660,10980,11245,9985,1260,False,225,1220,995,True,,0
+9,3660,10980,11240,9980,1260,False,220,1220,1000,True,,0

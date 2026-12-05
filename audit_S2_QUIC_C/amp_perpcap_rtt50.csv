@@ -1,0 +1,8 @@
+pcap,n_conn,Bc_values,S_all_min,S_all_median,S_all_max,S_chg_max,cas_A,cas_B,cas_C,cas_instables,rtt_est_med_ms,undecrypted_total,non_validated
+captures_S2_phase0_QUIC_C_rtt50/quic/single/delayonly_delay25ms__padto1100__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap,10,3660,7410,7410,7415,6155,10,0,0,0,25.75,0,0
+captures_S2_phase0_QUIC_C_rtt50/quic/single/delayonly_delay25ms__padto12000__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap,10,3660/4880,12212,12212,15872,14612,0,10,0,6,25.72,3,0
+captures_S2_phase0_QUIC_C_rtt50/quic/single/delayonly_delay25ms__padto1800__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap,10,3660/4880,8111,8111,8116,6856,10,0,0,0,25.8,0,0
+captures_S2_phase0_QUIC_C_rtt50/quic/single/delayonly_delay25ms__padto2400__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap,10,3660/4880,8754,8754,8754,7494,10,0,0,4,25.76,0,0
+captures_S2_phase0_QUIC_C_rtt50/quic/single/delayonly_delay25ms__padto4800__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap,10,3660/4880,11240,11242,11245,9985,3,7,0,0,25.61,0,0
+captures_S2_phase0_QUIC_C_rtt50/quic/single/delayonly_delay25ms__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap,10,3660,6572,6572,6577,5317,10,0,0,0,25.7,0,0
+captures_S2_phase0_QUIC_C_rtt50/quic/single/delayonly_delay25ms__pcap/pcap_perconn/block1of1/mldsa44_hqc128/block.pcap,10,3660/4880,12212,12212,12804,11544,2,8,0,7,25.79,0,0

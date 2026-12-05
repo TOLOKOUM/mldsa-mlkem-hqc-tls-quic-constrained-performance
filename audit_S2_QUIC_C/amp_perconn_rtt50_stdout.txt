@@ -1,0 +1,16 @@
+connexions=70  captures=7  (rtt-ms=auto, off-ms=-1, tol-ms=1)
+delayonly_delay25ms__padto1100__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap
+    n=10 Bc=3660  S_all min/med/max=7410/7410/7415  S_msquic_max=6155  cas A/B/C=10/0/0  instables(±tol)=0  RTT_est=25.8 ms  non-déchiffrés=0  non-validées=0
+delayonly_delay25ms__padto12000__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap
+    n=10 Bc=3660/4880  S_all min/med/max=12212/12212/15872  S_msquic_max=14612  cas A/B/C=0/10/0  instables(±tol)=6  RTT_est=25.7 ms  non-déchiffrés=3  non-validées=0
+delayonly_delay25ms__padto1800__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap
+    n=10 Bc=3660/4880  S_all min/med/max=8111/8111/8116  S_msquic_max=6856  cas A/B/C=10/0/0  instables(±tol)=0  RTT_est=25.8 ms  non-déchiffrés=0  non-validées=0
+delayonly_delay25ms__padto2400__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap
+    n=10 Bc=3660/4880  S_all min/med/max=8754/8754/8754  S_msquic_max=7494  cas A/B/C=10/0/0  instables(±tol)=4  RTT_est=25.8 ms  non-déchiffrés=0  non-validées=0
+delayonly_delay25ms__padto4800__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap
+    n=10 Bc=3660/4880  S_all min/med/max=11240/11242/11245  S_msquic_max=9985  cas A/B/C=3/7/0  instables(±tol)=0  RTT_est=25.6 ms  non-déchiffrés=0  non-validées=0
+delayonly_delay25ms__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap
+    n=10 Bc=3660  S_all min/med/max=6572/6572/6577  S_msquic_max=5317  cas A/B/C=10/0/0  instables(±tol)=0  RTT_est=25.7 ms  non-déchiffrés=0  non-validées=0
+delayonly_delay25ms__pcap/pcap_perconn/block1of1/mldsa44_hqc128/block.pcap
+    n=10 Bc=3660/4880  S_all min/med/max=12212/12212/12804  S_msquic_max=11544  cas A/B/C=2/8/0  instables(±tol)=7  RTT_est=25.8 ms  non-déchiffrés=0  non-validées=0
+TOTAL cas A/B/C = 45/25/0 sur 70 connexions

@@ -1,0 +1,8 @@
+flow,client,Bc_before_validation,allowance_3Bc,srv_dgrams_prevalid,S_all_prevalid,S_charged_msquic_prevalid,uncharged_bytes_prevalid,ratio_S_over_Bc,excess_over_3Bc,dgrams_with_S_gt_3R,S_all_firstround,S_charged_firstround,t_valid_epoch,undecrypted_packets
+captures_S2_phase0_QUIC_C/quic/single/none__padto1100__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap,172.18.0.3,7320,21960,8,8635,3660,4975,1.1796,-13325,0,1260,0,1794629353.994515,110
+captures_S2_phase0_QUIC_C/quic/single/none__padto12000__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap,172.18.0.3,7320,21960,16,18747,3660,15087,2.5611,-3213,0,1260,0,1794629396.515395,188
+captures_S2_phase0_QUIC_C/quic/single/none__padto1800__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap,172.18.0.3,7320,21960,8,9336,3660,5676,1.2754,-12624,0,1260,0,1794629513.278818,119
+captures_S2_phase0_QUIC_C/quic/single/none__padto2400__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap,172.18.0.3,7320,21960,9,9979,3660,6319,1.3633,-11981,0,1260,0,1794629554.863969,102
+captures_S2_phase0_QUIC_C/quic/single/none__padto4800__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap,172.18.0.3,7320,21960,11,12460,9980,2480,1.7022,-9500,0,1260,0,1794629311.303563,129
+captures_S2_phase0_QUIC_C/quic/single/none__pcap/pcap_perconn/block1of1/ed25519_hqc128/block.pcap,172.18.0.3,7320,21960,7,7792,5312,2480,1.0645,-14168,0,1260,0,1794629438.405456,88
+captures_S2_phase0_QUIC_C/quic/single/none__pcap/pcap_perconn/block1of1/mldsa44_hqc128/block.pcap,172.18.0.3,7320,21960,11,13432,3660,9772,1.835,-8528,0,1260,0,1794629471.198464,155

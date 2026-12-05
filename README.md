@@ -1,46 +1,52 @@
-# Where Post-Quantum Authentication Costs Time: replication artifact
+# Predicting transport-induced latency thresholds in post-quantum TLS 1.3 and QUIC handshakes: replication package
 
-Artifact of: D. R. Tolokoum, Y. B. Mbezoa, H. Talé Kalachi, "Where Post-Quantum Authentication Costs Time: A Testbed Study of ML-DSA, ML-KEM, and HQC in TLS 1.3 and QUIC Handshakes".
+Artifact of: D. R. Tolokoum, Y. B. Mbezoa, H. Talé Kalachi, "Predicting transport-induced latency thresholds in post-quantum TLS 1.3 and QUIC handshakes" (article DOI: to be added after publication). The study circulated earlier under the working title "Where Post-Quantum Authentication Costs Time: A Testbed Study of ML-DSA, ML-KEM, and HQC in TLS 1.3 and QUIC Handshakes", which remains the title of Zenodo versions 1 and 2.
 
-- Raw data (large, not in git): Zenodo, doi:10.5281/zenodo.24109129 (version 2; all versions: doi:10.5281/zenodo.23977850).
-- Pre-registration of campaign S: tag `prereg-S`.
-- The design of the first version of this study (42 configurations, five network conditions) is kept under the tag `legacy-first-version`; this README describes the current study.
+- Version cited in the article: git tag `article-v1`.
+- Raw data (large, not in git): Zenodo, version 4, doi:10.5281/zenodo.<V4> (all versions: doi:10.5281/zenodo.23977850).
+- Pre-registrations (git tags): `prereg-S` (campaign S), `prereg-S2-TLS_IW4`, `prereg-S2-TLS_IW20`, `prereg-S2-QUIC_C` (campaign S2), `prereg-S3` (campaign S3); B1-B3: `PREREGISTRATION_v3.md`. Campaign A is exploratory (its analysis plan was not timestamped before data collection).
+- The design of the first version of this study (42 configurations, five network conditions) is kept under the tag `legacy-first-version`.
 
 ## Campaigns
-
-| Campaign | Content | Raw data | Analysis outputs |
+| Campaign | Content | Raw data (Zenodo) | Analysis outputs |
 |---|---|---|---|
-| A | Randomized campaign, 20 blocks, 24,440 visits, 343,800 connections | Zenodo (`captures_v2/`, not in git) | `analysis_v2/`, `scripts_analysis/`, `01_ingest.py`, `02_qc.py`, `04_confirmatory.py`, `ANALYSIS_PLAN.md` |
-| B1 | Session resumption, level 3 | Zenodo (`captures_v3_resume/`) | `analysis_v3/p6_resume_*.csv` |
-| B2 | Certificate compression, level 3 | Zenodo (`captures_v3_comp/`) | `analysis_v3/p6_comp_*.csv` |
-| B3 | Concurrent load, 1-64 clients, level 3 | Zenodo (`captures_v3_load/`) | `analysis_v3/p6_load_*.csv` |
-| S | Pre-registered threshold-crossing test (padded certificate chains), 24,000 connections | Zenodo version 2 (`campagne_S_donnees_brutes.tar.gz`) | `analysis_S/`, `analysis_S_hs/` |
+| A | Randomized campaign, 20 blocks, 24,440 visits, 343,800 connections | `raw_captures_v2_campaignA.tar.gz` | `analysis_v2/`, `scripts_analysis/`, `01_ingest.py`, `02_qc.py`, `04_confirmatory.py`, `ANALYSIS_PLAN.md` |
+| B1 | Session resumption, level 3 | `raw_captures_v3_resume_comp_B1_B2.tar.gz` | `analysis_v3/p6_resume_*.csv` |
+| B2 | Certificate compression, level 3 | `raw_captures_v3_resume_comp_B1_B2.tar.gz` | `analysis_v3/p6_comp_*.csv` |
+| B3 | Concurrent load, 1-64 clients, level 3 | `raw_captures_v3_load_B3.tar.gz` | `analysis_v3/p6_load_*.csv` |
+| S | Pre-registered threshold-crossing test (padded certificate chains), 24,000 connections | `campagne_S_donnees_brutes.tar.gz` (v2) | `analysis_S/`, `analysis_S_hs/` |
+| S2 | TCP initial window of 4 and 20 segments (TLS); larger QUIC client flight (HQC-128) | `captures_S2_TLS_IW4.tar.gz`, `captures_S2_TLS_IW20.tar.gz`, `data_S2_QUIC_C.tar.gz` (v3) | `analysis_S2_*` |
+| S3 | ClientHello intervention (private extension): control vs treatment | `data_S3_PAD0.tar.gz`, `data_S3_PAD1.tar.gz` (v3) | `analysis_S3_*`, `analysis_S3_contrast*.csv`, `audit_S3/` |
+| Phase 0, diagnostic | Phase-0 calibration sets of S, S2, S3; five-block QUIC load diagnostic (section 6.3 of the article) | `data_phase0_and_load_diag.tar.gz` (v4) | `campaign_state_v3_load_diag*`, `causes_echecs_diag_*.csv` |
 
-Pilot runs of B1-B3 (`captures_v3_pilot/`, `captures_v3_load_pilot/`, `captures_v3_load_pilot3/`) are kept for transparency.
+Packet captures of HQC-192 (RTT 50 ms, no loss): `packet_captures_hqc192.tar.gz`. Pilot runs of B1-B3 are kept for transparency. In every campaign each container's egress is shaped by netem at 100 Mbit/s (recorded in the block manifests).
 
 ## Layout
-
-- `0-docker/`, `Dockerfile.v3`, `Dockerfile.v3b`, `ctx_v3/`, `docker_ctx_overlay/`: testbed images.
+- `0-docker/`, `Dockerfile.v3`, `v3b`, `v3c`, `ctx_v3/`, `docker_ctx_overlay/`: testbed images.
 - `Launcher_pq_mldsa_mlkem_hqc.sh`, `Launcher_ext.sh`, `run_campaign_ext.sh`, `make_plans_ext.sh`, `probe_features.sh`, `launchers/`, `plans/`, `plans_v3/`: launchers and randomized plans.
-- `campaign_state*/`: per-campaign execution state (block, cell, visit, exit code, seed).
-- `PREREGISTRATION_v3.md`, `PREREG_HASHES.txt`: pre-registration of B1-B3 and hashes of the registered files.
-- `analysis/13_analyse_extensions.py`: analysis of B1-B3 (its SHA-256 prefix is quoted in the article).
-- `seuil_S/`: campaign S. `PREREGISTRATION_S.md`, `freeze_S/` (frozen predictions), `DEVIATIONS_S.md` (post-freeze deviations), `analyse_seuil.py` (frozen analysis), `fw_segments.py`, `make_plan_S.py`, `phase0_check.py`, `predict_freeze.py`, `SHA256_GEL.txt`, `SHA256_DONNEES_BRUTES.txt`, `LISEZMOI_S.md`.
-- `analysis_S/`: results of campaign S (`S_cells.csv`, `S_brackets.csv`, `S_controls.csv`, `S_endpoints.csv`, `S_monotonicity.csv`, `S_report.txt`, `S_staircase.pdf`, `mech/`, `mech_v3/`). `analysis_S_hs/`: the same analysis with the alternative handshake-time measure (`hs_ms`).
-- `paper_figs/`: `make_fig14.py` regenerates the staircase figure of the article from `analysis_S/S_cells.csv` and `S_brackets.csv`.
+- `campaign_state*/`: per-campaign execution state (block, cell, visit, exit code, seed); the states of S, S2 and S3 are in the Zenodo archives.
+- `PREREGISTRATION_v3.md`, `PREREG_HASHES.txt`: pre-registration of B1-B3.
+- `seuil_S/`, `seuil_S2/`, `seuil_S3/`: freezes, plans, pre-registrations, deviation logs, measurement logs and analysis scripts of campaigns S, S2, S3.
+- `analysis/13_analyse_extensions.py`: analysis of B1-B3.
+- `analysis_S/`, `analysis_S_hs/`, `analysis_S2_*`, `analysis_S3_*`: results (`hs` = alternative handshake-time measure, `sans_bloc12` = TLS_IW4 without the block interrupted by a reboot).
+- `audit_S2_QUIC_C/`, `audit_TLS_flights/`, `audit_S3/`: packet-level audits (QUIC budget, TLS flights).
+- `MANIFEST_S2_S3/`: experiment manifest, per-file SHA-256 and archive SHA-256 of S2/S3 and version 4 additions.
+- `kit/`: audit and recomputation scripts, including `rebuild_k_independent.py` (independent recomputation of the slopes from the raw logs).
+- `paper_figs/`: regenerates figures of the article.
 
 ## Post hoc analyses (not pre-registered)
-
-`analysis/little_B3.py` (time per attempt in the closed-loop load test, using all attempts, from `analysis_v3/p6_load_niveaux.csv`) and `analysis/duree_echecs_B3.py` (duration of each load attempt from the client logs, QUIC) were written after the analyses were frozen.
+`analysis/little_B3.py`, `analysis/duree_echecs_B3.py`, `analysis/14_recalcul_charge_joint.py`, `seuil_S2/analyse_S2_sensibilite.py` (TLS_IW4 without block 12), `kit/rebuild_k_independent.py`, `kit/quic_budget_audit.py`, `kit/tls_flight_end_independent.py`, `kit/compress_chain_offline.py`. <ajouter ici le script des analyses circulaires/appariées une fois disponible>
 
 ## Integrity
+- Campaign S raw archive `campagne_S_donnees_brutes.tar.gz`: SHA-256 a3bb2df9d952a89490842b84b3c0765737008512981b9b6e0b82101dd004b5f4; frozen files: `seuil_S/SHA256_GEL.txt`; raw data: `seuil_S/SHA256_DONNEES_BRUTES.txt`.
+- S2/S3: `MANIFEST_S2_S3/ARCHIVES_SHA256.txt` (all archives of versions 3 and 4), `S2_S3_DATA_SHA256SUMS.txt` (per file, authoritative), `S2_S3_EXPERIMENT_MANIFEST.csv`, `V4_ADDITIONAL_SHA256SUMS.txt`. The aggregated digest in the manifest sorts paths bytewise and therefore differs from the historical `find | sort | xargs sha256sum | sha256sum` values quoted in the supplement.
+- `SHA256SUMS`: hashes of the working tree.
 
-Campaign S raw archive `campagne_S_donnees_brutes.tar.gz`: SHA-256 `a3bb2df9d952a89490842b84b3c0765737008512981b9b6e0b82101dd004b5f4`. Hashes of the frozen files: `seuil_S/SHA256_GEL.txt`; of the raw data: `seuil_S/SHA256_DONNEES_BRUTES.txt`.
+## Third-party components
+The testbed builds on the post-quantum forks of J. A. Montenegro Montes et al. (OpenSSL: `montenegro-montes/openssl`, commit e7ac728c; MsQuic: `montenegro-montes/msquic-pq`, commit 6b7302f8), liboqs 0.12.0 and oqs-provider 0.8.0. <vérifier les URL et les licences>
 
 ## Scope and limits
-
 One host, one software stack per protocol (OpenSSL for TLS, MsQuic for QUIC), emulated network. QUIC mutual authentication was not evaluated. The results describe this testbed; see the article for the deviations from the pre-registrations.
 
 ## Licence
-
-MIT (see `LICENSE`).
+Code: MIT (see LICENSE). Data (Zenodo): CC BY 4.0.

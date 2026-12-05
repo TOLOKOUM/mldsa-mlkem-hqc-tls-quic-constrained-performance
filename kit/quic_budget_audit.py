@@ -104,11 +104,12 @@ def main():
                               charged=ch, allowance_before=allow_before, allowance_after=allow, unreadable=int(unk)))
             last = (d["udplen"], allow_before)
         ok_a = charged <= a0
+        capped = allow < 76          # QUIC_MIN_SEND_ALLOWANCE : le budget est epuise, l'envoi est bloque par l'anti-amplification
         ok_b = None
-        if last is not None:
-            ok_b = (last[0] == last[1] - a.mtu_headers) if last[1] < 1500 else None
+        if last is not None and capped:
+            ok_b = (last[0] == last[1] - a.mtu_headers)
         frows.append(dict(stream=sid, B_c=bc, A0_3Bc=a0, server_bytes_round1=sent, charged_bytes=charged, uncharged_bytes=sent - charged,
-                          last_datagram=last[0] if last else None, allowance_before_last=last[1] if last else None, allowance_end=allow,
+                          capped_by_allowance=capped, last_datagram=last[0] if last else None, allowance_before_last=last[1] if last else None, allowance_end=allow,
                           check_charged_le_A0=ok_a, check_last_eq_remaining_minus_headers=ok_b, datagrams_with_unreadable_packets=unknown))
     for name, rows in (("datagrams", drows), ("flows", frows)):
         if rows:
