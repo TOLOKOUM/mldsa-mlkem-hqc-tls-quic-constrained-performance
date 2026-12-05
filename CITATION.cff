@@ -1,6 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this artifact, please cite it as below."
-title: "Replication artifact: Where Post-Quantum Authentication Costs Time (ML-DSA, ML-KEM, HQC in TLS 1.3 and QUIC)"
+type: software
+title: "Replication package for: Predicting transport-induced latency thresholds in post-quantum TLS 1.3 and QUIC handshakes"
+abstract: "Code, analysis outputs, pre-registrations and manifests of a testbed study of ML-DSA, ML-KEM and HQC in TLS 1.3 and QUIC handshakes under constrained networks. Raw measurement data are archived on Zenodo."
 authors:
   - family-names: "Tolokoum"
     given-names: "David Rive"
@@ -8,7 +10,23 @@ authors:
     given-names: "Yve Bruno"
   - family-names: "Talé Kalachi"
     given-names: "Hervé"
-doi: "10.5281/zenodo.23977850"
-repository-code: "https://github.com/TOLOKOUM/mldsa-mlkem-hqc-tls-quic-constrained-performance"
+version: "article-v1"
+date-released: "2026-12-05"
 license: MIT
-date-released: "2026-11-10"
+repository-code: "https://github.com/TOLOKOUM/mldsa-mlkem-hqc-tls-quic-constrained-performance"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24856992"
+    description: "Raw measurement data, Zenodo version 4"
+  - type: doi
+    value: "10.5281/zenodo.23977850"
+    description: "Raw measurement data, Zenodo concept DOI (all versions)"
+keywords:
+  - post-quantum cryptography
+  - TLS 1.3
+  - QUIC
+  - ML-DSA
+  - ML-KEM
+  - HQC
+  - handshake latency
+  - pre-registration

@@ -3,7 +3,7 @@
 Artifact of: D. R. Tolokoum, Y. B. Mbezoa, H. Talé Kalachi, "Predicting transport-induced latency thresholds in post-quantum TLS 1.3 and QUIC handshakes" (article DOI: to be added after publication). The study circulated earlier under the working title "Where Post-Quantum Authentication Costs Time: A Testbed Study of ML-DSA, ML-KEM, and HQC in TLS 1.3 and QUIC Handshakes", which remains the title of Zenodo versions 1 and 2.
 
 - Version cited in the article: git tag `article-v1`.
-- Raw data (large, not in git): Zenodo, version 4, doi:10.5281/zenodo.<V4> (all versions: doi:10.5281/zenodo.23977850).
+- Raw data (large, not in git): Zenodo, version 4, doi:10.5281/zenodo.24856992 (all versions: doi:10.5281/zenodo.23977850).
 - Pre-registrations (git tags): `prereg-S` (campaign S), `prereg-S2-TLS_IW4`, `prereg-S2-TLS_IW20`, `prereg-S2-QUIC_C` (campaign S2), `prereg-S3` (campaign S3); B1-B3: `PREREGISTRATION_v3.md`. Campaign A is exploratory (its analysis plan was not timestamped before data collection).
 - The design of the first version of this study (42 configurations, five network conditions) is kept under the tag `legacy-first-version`.
 
