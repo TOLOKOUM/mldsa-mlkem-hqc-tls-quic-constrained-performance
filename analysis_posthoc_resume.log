@@ -1,0 +1,4 @@
+/home/tolokoum/Documents/mldsa-mlkem-hqc-tls-quic-constrained-performance/kit/posthoc_resume_ci.py:33: DtypeWarning: Columns (1,10,30) have mixed types. Specify dtype option on import or set low_memory=False.
+  d = pd.read_csv(a.csv)
+QUIC : 5543/5600 resumed = 98.98 % ; 20 blocks ; block bootstrap 95 % CI [98.80, 99.16] % ; Clopper-Pearson [98.68, 99.23] % ; Wilson [98.68, 99.21] %
+TLS : 5600/5600 resumed = 100.00 % ; 20 blocks ; block bootstrap 95 % CI [100.00, 100.00] % ; Clopper-Pearson [99.93, 100.00] % ; Wilson [99.93, 100.00] %

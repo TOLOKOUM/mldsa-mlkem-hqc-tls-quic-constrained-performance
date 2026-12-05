@@ -3,7 +3,8 @@
 Artifact of: D. R. Tolokoum, Y. B. Mbezoa, H. Talé Kalachi, "Predicting transport-induced latency thresholds in post-quantum TLS 1.3 and QUIC handshakes" (article DOI: to be added after publication). The study circulated earlier under the working title "Where Post-Quantum Authentication Costs Time: A Testbed Study of ML-DSA, ML-KEM, and HQC in TLS 1.3 and QUIC Handshakes", which remains the title of Zenodo versions 1 and 2.
 
 - Version cited in the article: git tag `article-v1`.
-- Raw data (large, not in git): Zenodo, version 4, doi:10.5281/zenodo.24856992 (all versions: doi:10.5281/zenodo.23977850).
+- Raw data (large, not in git) : Zenodo, version 4, doi:10.5281/zenodo.24856992 (all versions: doi:10.5281/zenodo.23977850).
+- Reproduction instructions: see `REPRODUCING.md` (verification of the data, recomputation of the analyses, re-running the campaigns).
 - Pre-registrations (git tags): `prereg-S` (campaign S), `prereg-S2-TLS_IW4`, `prereg-S2-TLS_IW20`, `prereg-S2-QUIC_C` (campaign S2), `prereg-S3` (campaign S3); B1-B3: `PREREGISTRATION_v3.md`. Campaign A is exploratory (its analysis plan was not timestamped before data collection).
 - The design of the first version of this study (42 configurations, five network conditions) is kept under the tag `legacy-first-version`.
 
@@ -33,9 +34,14 @@ Packet captures of HQC-192 (RTT 50 ms, no loss): `packet_captures_hqc192.tar.gz`
 - `MANIFEST_S2_S3/`: experiment manifest, per-file SHA-256 and archive SHA-256 of S2/S3 and version 4 additions.
 - `kit/`: audit and recomputation scripts, including `rebuild_k_independent.py` (independent recomputation of the slopes from the raw logs).
 - `paper_figs/`: regenerates figures of the article.
+- `figures/`, `figures_out/`: figure generators (`figures/README_figures.md`) and their outputs; `paper_figs/`: figure of the staircase for campaign S.
+- `port/`: earlier sensitivity analyses of the slopes (`port/LISEZMOI.txt`).
+- `analysis_probe/`: output of the feature probe of the image (`probe_features.sh`, 23 October 2026).
+- `sessions/`: ping sessions (1,000 echo requests at 0.1 s to 1.1.1.1) recorded on MTN and Orange 4G networks on 1, 20 and 21 August 2026.
+- `seuil_S/LISEZMOI_S.md`, `seuil_S2/LISEZMOI_S2.md`: operator notes written during campaigns S and S2 (in French, with machine-specific paths); `REPRODUCING.md` is the maintained procedure.
 
 ## Post hoc analyses (not pre-registered)
-`analysis/little_B3.py`, `analysis/duree_echecs_B3.py`, `analysis/14_recalcul_charge_joint.py`, `seuil_S2/analyse_S2_sensibilite.py` (TLS_IW4 without block 12), `kit/rebuild_k_independent.py`, `kit/quic_budget_audit.py`, `kit/tls_flight_end_independent.py`, `kit/compress_chain_offline.py`. <ajouter ici le script des analyses circulaires/appariées une fois disponible>
+`analysis/little_B3.py`, `analysis/duree_echecs_B3.py`, `analysis/14_recalcul_charge_joint.py`, `seuil_S2/analyse_S2_sensibilite.py` (TLS_IW4 without block 12), `kit/rebuild_k_independent.py`, `kit/quic_budget_audit.py`, `kit/tls_flight_end_independent.py`, `kit/compress_chain_offline.py`. `kit/posthoc_blocs.py` (circular-run resampling for S2; paired block resampling and simultaneous bands for S3), `kit/posthoc_resume_ci.py` (proportion of resumptions that resumed).
 
 ## Integrity
 - Campaign S raw archive `campagne_S_donnees_brutes.tar.gz`: SHA-256 a3bb2df9d952a89490842b84b3c0765737008512981b9b6e0b82101dd004b5f4; frozen files: `seuil_S/SHA256_GEL.txt`; raw data: `seuil_S/SHA256_DONNEES_BRUTES.txt`.

@@ -1,0 +1,20 @@
+
+== TLS_IW4 : 20 blocks, 5 discriminating primary cells
+  run length 1 : classifications unchanged 5/5 (discriminating) ; max endpoint distance to nearest integer 0.0108
+  run length 2 : classifications unchanged 5/5 (discriminating) ; max endpoint distance to nearest integer 0.0110
+  run length 4 : classifications unchanged 5/5 (discriminating) ; max endpoint distance to nearest integer 0.0094
+  run length 5 : classifications unchanged 5/5 (discriminating) ; max endpoint distance to nearest integer 0.0092
+
+== TLS_IW20 : 20 blocks, 5 discriminating primary cells
+  run length 1 : classifications unchanged 5/5 (discriminating) ; max endpoint distance to nearest integer 0.0092
+  run length 2 : classifications unchanged 5/5 (discriminating) ; max endpoint distance to nearest integer 0.0081
+  run length 4 : classifications unchanged 5/5 (discriminating) ; max endpoint distance to nearest integer 0.0073
+  run length 5 : classifications unchanged 5/5 (discriminating) ; max endpoint distance to nearest integer 0.0068
+
+== QUIC_C : 20 blocks, 5 discriminating primary cells
+  run length 1 : classifications unchanged 5/5 (discriminating) ; max endpoint distance to nearest integer 0.0158
+  run length 2 : classifications unchanged 5/5 (discriminating) ; max endpoint distance to nearest integer 0.0156
+  run length 4 : classifications unchanged 5/5 (discriminating) ; max endpoint distance to nearest integer 0.0153
+  run length 5 : classifications unchanged 5/5 (discriminating) ; max endpoint distance to nearest integer 0.0148
+
+OVERALL (3 families): classifications unchanged 15/15 for every run length: [(1, 15), (2, 15), (4, 15), (5, 15)] ; largest endpoint distance 0.0158

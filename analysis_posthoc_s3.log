@@ -1,0 +1,6 @@
+paired blocks: 20 ; cells: 12 (11 padded + 1 bridge) -- the article says eleven padded sizes + one unpadded configuration
+  run length 1 : common half-width 0.0127 ; cells whose simultaneous band lies in expected +-0.25 : 12/12
+  run length 2 : common half-width 0.0113 ; cells whose simultaneous band lies in expected +-0.25 : 12/12
+  run length 4 : common half-width 0.0101 ; cells whose simultaneous band lies in expected +-0.25 : 12/12
+  run length 5 : common half-width 0.0101 ; cells whose simultaneous band lies in expected +-0.25 : 12/12
+Delta range over padded cells: [-1.0048, 0.0019]
