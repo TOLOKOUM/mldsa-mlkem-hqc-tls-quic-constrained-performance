@@ -49,7 +49,7 @@ Packet captures of HQC-192 (RTT 50 ms, no loss): `packet_captures_hqc192.tar.gz`
 - `SHA256SUMS`: hashes of the working tree.
 
 ## Third-party components
-The testbed builds on the post-quantum forks of J. A. Montenegro Montes et al. (OpenSSL: `montenegro-montes/openssl`, commit e7ac728c; MsQuic: `montenegro-montes/msquic-pq`, commit 6b7302f8), liboqs 0.12.0 and oqs-provider 0.8.0. <vérifier les URL et les licences>
+The testbed builds on the post-quantum forks of J. A. Montenegro Montes et al. (OpenSSL: `montenegro-montes/openssl`, commit e7ac728c; MsQuic: `montenegro-montes/msquic-pq`, commit 6b7302f8), liboqs 0.12.0 and oqs-provider 0.8.0. Licences: MsQuic fork MIT (Microsoft), OpenSSL fork Apache-2.0, liboqs and oqs-provider MIT.
 
 ## Scope and limits
 One host, one software stack per protocol (OpenSSL for TLS, MsQuic for QUIC), emulated network. QUIC mutual authentication was not evaluated. The results describe this testbed; see the article for the deviations from the pre-registrations.
